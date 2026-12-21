@@ -1,0 +1,10 @@
+digraph architecture {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#dbeafe"];
+  "nirizan" [label="nirizan\n47 files, 6.5k LOC"];
+  "(root)" [label="(root)\n1 files, 1.2k LOC"];
+  ".github" [label=".github\n4 files, 805 LOC"];
+  "examples" [label="examples\n1 files, 73 LOC"];
+  "console" [label="console\n2 files, 28 LOC"];
+  "examples" -> "nirizan" [label="4"];
+}

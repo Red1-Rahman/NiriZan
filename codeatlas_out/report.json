@@ -1,0 +1,5466 @@
+{
+  "name": "NiriZan",
+  "generated_at": "2026-12-13 17:45 UTC",
+  "commit": "0018bc9",
+  "total_tracked_files": 229,
+  "analyzed_files": 104,
+  "total_loc": 23038,
+  "languages": [
+    {
+      "language": "Python",
+      "files": 100,
+      "loc": 22892
+    },
+    {
+      "language": "JavaScript",
+      "files": 2,
+      "loc": 118
+    },
+    {
+      "language": "Shell",
+      "files": 2,
+      "loc": 28
+    }
+  ],
+  "components": [
+    {
+      "name": "nirizan",
+      "files": 47,
+      "loc": 6508,
+      "languages": {
+        "Python": 6508
+      },
+      "depends_on": [],
+      "used_by": [
+        "examples"
+      ],
+      "instability": 0.0,
+      "level": 0,
+      "in_cycle": false,
+      "key_files": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/stats.py"
+      ],
+      "externals": [
+        "pydantic",
+        "numpy",
+        "opentelemetry",
+        "scipy"
+      ],
+      "purpose": "Centralized statistical utilities for NiriZan metrics, regression, and gates."
+    },
+    {
+      "name": "(root)",
+      "files": 1,
+      "loc": 1151,
+      "languages": {
+        "Python": 1151
+      },
+      "depends_on": [],
+      "used_by": [],
+      "instability": 0.0,
+      "level": 0,
+      "in_cycle": false,
+      "key_files": [
+        "codeatlas.py"
+      ],
+      "externals": [
+        "pydantic"
+      ],
+      "purpose": "codeatlas: analyze any codebase and generate architecture docs and diagrams."
+    },
+    {
+      "name": ".github",
+      "files": 4,
+      "loc": 805,
+      "languages": {
+        "Python": 805
+      },
+      "depends_on": [],
+      "used_by": [],
+      "instability": 0.0,
+      "level": 0,
+      "in_cycle": false,
+      "key_files": [
+        ".github/scripts/profile_runner.py",
+        ".github/scripts/gen_dependency_graph.py",
+        ".github/scripts/virustotal_scan.py"
+      ],
+      "externals": [
+        "pydantic",
+        "yaml",
+        "pytest"
+      ],
+      "purpose": "Non-invasive profiling driver for NiriZan."
+    },
+    {
+      "name": "examples",
+      "files": 1,
+      "loc": 73,
+      "languages": {
+        "Python": 73
+      },
+      "depends_on": [
+        "nirizan"
+      ],
+      "used_by": [],
+      "instability": 1.0,
+      "level": 1,
+      "in_cycle": false,
+      "key_files": [
+        "examples/rag_pipeline_demo/main.py"
+      ],
+      "externals": [],
+      "purpose": ""
+    },
+    {
+      "name": "console",
+      "files": 2,
+      "loc": 28,
+      "languages": {
+        "Shell": 28
+      },
+      "depends_on": [],
+      "used_by": [],
+      "instability": 0.0,
+      "level": 0,
+      "in_cycle": false,
+      "key_files": [
+        "console/linux/run-security-tests.sh",
+        "console/macOS/run-security-tests.sh"
+      ],
+      "externals": [],
+      "purpose": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "examples",
+      "target": "nirizan",
+      "weight": 4,
+      "in_cycle": false
+    }
+  ],
+  "component_cycles": [],
+  "file_cycles": [],
+  "entrypoints": {
+    ".github/scripts/check_zenodo_metadata.py": "__main__ guard",
+    ".github/scripts/gen_dependency_graph.py": "__main__ guard",
+    ".github/scripts/profile_runner.py": "__main__ guard",
+    ".github/scripts/virustotal_scan.py": "__main__ guard",
+    "codeatlas.py": "__main__ guard",
+    "examples/rag_pipeline_demo/main.py": "__main__ guard"
+  },
+  "external_deps": {
+    "pydantic": 18,
+    "numpy": 7,
+    "opentelemetry": 2,
+    "yaml": 1,
+    "pytest": 1,
+    "scipy": 1
+  },
+  "hotspots": [
+    {
+      "path": "src/nirizan/instrumentation/otel/from_otel.py",
+      "loc": 1362,
+      "complexity": 233,
+      "churn": 32,
+      "fan_in": 0,
+      "score": 1185.4
+    },
+    {
+      "path": "codeatlas.py",
+      "loc": 1151,
+      "complexity": 379,
+      "churn": 0,
+      "fan_in": 0,
+      "score": 379.0
+    },
+    {
+      "path": "src/nirizan/instrumentation/otel/to_otel.py",
+      "loc": 442,
+      "complexity": 71,
+      "churn": 18,
+      "fan_in": 0,
+      "score": 306.9
+    },
+    {
+      "path": "src/nirizan/storage/trace_repository.py",
+      "loc": 393,
+      "complexity": 36,
+      "churn": 16,
+      "fan_in": 1,
+      "score": 150.1
+    },
+    {
+      "path": ".github/scripts/profile_runner.py",
+      "loc": 330,
+      "complexity": 67,
+      "churn": 2,
+      "fan_in": 0,
+      "score": 134.0
+    },
+    {
+      "path": ".github/scripts/gen_dependency_graph.py",
+      "loc": 247,
+      "complexity": 53,
+      "churn": 3,
+      "fan_in": 0,
+      "score": 123.1
+    },
+    {
+      "path": "src/nirizan/metrics/stats.py",
+      "loc": 497,
+      "complexity": 51,
+      "churn": 2,
+      "fan_in": 7,
+      "score": 102.0
+    },
+    {
+      "path": "src/nirizan/regression/multivariate.py",
+      "loc": 547,
+      "complexity": 43,
+      "churn": 1,
+      "fan_in": 2,
+      "score": 68.2
+    },
+    {
+      "path": "src/nirizan/storage/models.py",
+      "loc": 166,
+      "complexity": 16,
+      "churn": 16,
+      "fan_in": 5,
+      "score": 66.7
+    },
+    {
+      "path": "src/nirizan/instrumentation/otel/semconv.py",
+      "loc": 242,
+      "complexity": 16,
+      "churn": 13,
+      "fan_in": 3,
+      "score": 62.5
+    }
+  ],
+  "largest_files": [
+    [
+      "tests/instrumentation/otel/test_from_otel.py",
+      2731
+    ],
+    [
+      "src/nirizan/instrumentation/otel/from_otel.py",
+      1362
+    ],
+    [
+      "tests/instrumentation/otel/test_to_otel.py",
+      1285
+    ],
+    [
+      "codeatlas.py",
+      1151
+    ],
+    [
+      "tests/regression/test_multivariate.py",
+      1124
+    ],
+    [
+      "tests/trust/test_attribution.py",
+      775
+    ],
+    [
+      "tests/storage/test_trace_repository_timestamps.py",
+      763
+    ],
+    [
+      "tests/instrumentation/otel/test_conversion_roundtrip_isolation.py",
+      762
+    ],
+    [
+      "tests/integration/test_end_to_end.py",
+      630
+    ],
+    [
+      "tests/metrics/test_stats.py",
+      608
+    ]
+  ],
+  "bulk_dirs": {},
+  "other_extensions": {
+    ".md": 73,
+    ".yml": 21,
+    ".ipynb": 16,
+    ".json": 3,
+    ".yaml": 2,
+    "(none)": 2,
+    ".prof": 2,
+    ".cff": 1,
+    ".ps1": 1,
+    ".toml": 1,
+    ".txt": 1
+  },
+  "skipped_large": [],
+  "manifests": [
+    {
+      "kind": "python",
+      "path": "pyproject.toml",
+      "name": "nirizan",
+      "dependencies": [
+        "numpy",
+        "pydantic",
+        "scipy"
+      ],
+      "scripts": {}
+    }
+  ],
+  "frameworks": [
+    "NumPy (numerics)",
+    "Pydantic (validation)",
+    "pytest (tests)"
+  ],
+  "tests": {
+    "files": 49,
+    "loc": 14473,
+    "source_loc": 8565
+  },
+  "depth_used": 1,
+  "max_nodes": 30,
+  "files": [
+    {
+      "path": ".github/scripts/check_zenodo_metadata.py",
+      "language": "Python",
+      "loc": 112,
+      "blank": 38,
+      "comments": 1,
+      "size_bytes": 5518,
+      "is_test": false,
+      "is_entrypoint": true,
+      "entry_reason": "__main__ guard",
+      "complexity": 18,
+      "summary": "Validate .zenodo.json and check it agrees with CITATION.cff and pyproject.toml.",
+      "symbols": [
+        {
+          "name": "Creator",
+          "kind": "class",
+          "line": 20
+        },
+        {
+          "name": "RelatedIdentifier",
+          "kind": "class",
+          "line": 30
+        },
+        {
+          "name": "ZenodoMetadata",
+          "kind": "class",
+          "line": 41
+        },
+        {
+          "name": "CffAuthor",
+          "kind": "class",
+          "line": 57
+        },
+        {
+          "name": "CitationFile",
+          "kind": "class",
+          "line": 78
+        },
+        {
+          "name": "check_consistency",
+          "kind": "function",
+          "line": 90
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 131
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pydantic",
+        "yaml"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ".github"
+    },
+    {
+      "path": ".github/scripts/gen_dependency_graph.py",
+      "language": "Python",
+      "loc": 247,
+      "blank": 53,
+      "comments": 5,
+      "size_bytes": 11504,
+      "is_test": false,
+      "is_entrypoint": true,
+      "entry_reason": "__main__ guard",
+      "complexity": 53,
+      "summary": "Generate docs/dependency-graph.md from a static scan of the source tree.",
+      "symbols": [
+        {
+          "name": "ModuleInfo",
+          "kind": "class",
+          "line": 55
+        },
+        {
+          "name": "discover_files",
+          "kind": "function",
+          "line": 68
+        },
+        {
+          "name": "module_dotted_name",
+          "kind": "function",
+          "line": 82
+        },
+        {
+          "name": "parse_module",
+          "kind": "function",
+          "line": 152
+        },
+        {
+          "name": "build_modules",
+          "kind": "function",
+          "line": 165
+        },
+        {
+          "name": "layer_edges",
+          "kind": "function",
+          "line": 182
+        },
+        {
+          "name": "render_mermaid",
+          "kind": "function",
+          "line": 204
+        },
+        {
+          "name": "render_file_table",
+          "kind": "function",
+          "line": 213
+        },
+        {
+          "name": "render_unused_exports",
+          "kind": "function",
+          "line": 223
+        },
+        {
+          "name": "render",
+          "kind": "function",
+          "line": 263
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 293
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ".github"
+    },
+    {
+      "path": ".github/scripts/profile_runner.py",
+      "language": "Python",
+      "loc": 330,
+      "blank": 73,
+      "comments": 22,
+      "size_bytes": 16278,
+      "is_test": false,
+      "is_entrypoint": true,
+      "entry_reason": "__main__ guard",
+      "complexity": 67,
+      "summary": "Non-invasive profiling driver for NiriZan.",
+      "symbols": [
+        {
+          "name": "FuncRow",
+          "kind": "class",
+          "line": 54
+        },
+        {
+          "name": "ModuleReport",
+          "kind": "class",
+          "line": 73
+        },
+        {
+          "name": "discover_modules",
+          "kind": "function",
+          "line": 86
+        },
+        {
+          "name": "collect_defs",
+          "kind": "function",
+          "line": 98
+        },
+        {
+          "name": "PathResolver",
+          "kind": "class",
+          "line": 130
+        },
+        {
+          "name": "classify_external",
+          "kind": "function",
+          "line": 148
+        },
+        {
+          "name": "run_profiled_pytest",
+          "kind": "function",
+          "line": 174
+        },
+        {
+          "name": "build_reports",
+          "kind": "function",
+          "line": 183
+        },
+        {
+          "name": "write_filtered_prof",
+          "kind": "function",
+          "line": 234
+        },
+        {
+          "name": "render_module",
+          "kind": "function",
+          "line": 288
+        },
+        {
+          "name": "render_summary",
+          "kind": "function",
+          "line": 308
+        },
+        {
+          "name": "truncate",
+          "kind": "function",
+          "line": 349
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ".github"
+    },
+    {
+      "path": ".github/scripts/virustotal_scan.py",
+      "language": "Python",
+      "loc": 116,
+      "blank": 24,
+      "comments": 5,
+      "size_bytes": 5030,
+      "is_test": false,
+      "is_entrypoint": true,
+      "entry_reason": "__main__ guard",
+      "complexity": 19,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "get_file_sha256",
+          "kind": "function",
+          "line": 23
+        },
+        {
+          "name": "make_vt_request",
+          "kind": "function",
+          "line": 31
+        },
+        {
+          "name": "poll_analysis",
+          "kind": "function",
+          "line": 52
+        },
+        {
+          "name": "scan_file",
+          "kind": "function",
+          "line": 66
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 127
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ".github"
+    },
+    {
+      "path": "codeatlas.py",
+      "language": "Python",
+      "loc": 1151,
+      "blank": 172,
+      "comments": 38,
+      "size_bytes": 54845,
+      "is_test": false,
+      "is_entrypoint": true,
+      "entry_reason": "__main__ guard",
+      "complexity": 379,
+      "summary": "codeatlas: analyze any codebase and generate architecture docs and diagrams.",
+      "symbols": [
+        {
+          "name": "AnalyzeConfig",
+          "kind": "class",
+          "line": 122
+        },
+        {
+          "name": "RawImport",
+          "kind": "class",
+          "line": 144
+        },
+        {
+          "name": "Symbol",
+          "kind": "class",
+          "line": 153
+        },
+        {
+          "name": "ParseResult",
+          "kind": "class",
+          "line": 159
+        },
+        {
+          "name": "FileInfo",
+          "kind": "class",
+          "line": 169
+        },
+        {
+          "name": "LanguageStat",
+          "kind": "class",
+          "line": 189
+        },
+        {
+          "name": "Component",
+          "kind": "class",
+          "line": 195
+        },
+        {
+          "name": "DepEdge",
+          "kind": "class",
+          "line": 218
+        },
+        {
+          "name": "Hotspot",
+          "kind": "class",
+          "line": 225
+        },
+        {
+          "name": "Manifest",
+          "kind": "class",
+          "line": 234
+        },
+        {
+          "name": "TestSummary",
+          "kind": "class",
+          "line": 242
+        },
+        {
+          "name": "Report",
+          "kind": "class",
+          "line": 252
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 0,
+      "fan_in": 0,
+      "component": "(root)"
+    },
+    {
+      "path": "console/linux/run-security-tests.sh",
+      "language": "Shell",
+      "loc": 14,
+      "blank": 2,
+      "comments": 1,
+      "size_bytes": 553,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 7,
+      "summary": "",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 1,
+      "fan_in": 0,
+      "component": "console"
+    },
+    {
+      "path": "console/macOS/run-security-tests.sh",
+      "language": "Shell",
+      "loc": 14,
+      "blank": 2,
+      "comments": 2,
+      "size_bytes": 637,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 7,
+      "summary": "",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 1,
+      "fan_in": 0,
+      "component": "console"
+    },
+    {
+      "path": "examples/rag_pipeline_demo/main.py",
+      "language": "Python",
+      "loc": 73,
+      "blank": 20,
+      "comments": 8,
+      "size_bytes": 3939,
+      "is_test": false,
+      "is_entrypoint": true,
+      "entry_reason": "__main__ guard",
+      "complexity": 5,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "retrieve_context",
+          "kind": "function",
+          "line": 21
+        },
+        {
+          "name": "generate_response",
+          "kind": "function",
+          "line": 32
+        },
+        {
+          "name": "run_rag_pipeline",
+          "kind": "function",
+          "line": 40
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 49
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/sdk.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/orchestrator/collector.py",
+        "src/nirizan/storage/trace_repository.py"
+      ],
+      "external_deps": [],
+      "churn": 3,
+      "fan_in": 0,
+      "component": "examples"
+    },
+    {
+      "path": "src/nirizan/__init__.py",
+      "language": "Python",
+      "loc": 45,
+      "blank": 9,
+      "comments": 1,
+      "size_bytes": 1578,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan - Continuous Evaluation Infrastructure for Production AI.",
+      "symbols": [],
+      "internal_deps": [
+        "src/nirizan/_logging.py"
+      ],
+      "external_deps": [],
+      "churn": 13,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/_logging.py",
+      "language": "Python",
+      "loc": 103,
+      "blank": 39,
+      "comments": 3,
+      "size_bytes": 5565,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 11,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "get_logger",
+          "kind": "function",
+          "line": 23
+        },
+        {
+          "name": "NiriZanFormatter",
+          "kind": "class",
+          "line": 46
+        },
+        {
+          "name": "enable_logging",
+          "kind": "function",
+          "line": 104
+        },
+        {
+          "name": "set_log_level",
+          "kind": "function",
+          "line": 133
+        },
+        {
+          "name": "disable_logging",
+          "kind": "function",
+          "line": 140
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 5,
+      "fan_in": 17,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/gate/__init__.py",
+      "language": "Python",
+      "loc": 46,
+      "blank": 8,
+      "comments": 1,
+      "size_bytes": 1769,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan gate package.",
+      "symbols": [],
+      "internal_deps": [
+        "src/nirizan/gate/verdict.py"
+      ],
+      "external_deps": [],
+      "churn": 6,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/gate/ci.py",
+      "language": "Python",
+      "loc": 80,
+      "blank": 17,
+      "comments": 3,
+      "size_bytes": 3386,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 8,
+      "summary": "CI-facing formatting and exit-code helpers for gate verdicts.",
+      "symbols": [
+        {
+          "name": "format_gate_summary",
+          "kind": "function",
+          "line": 23
+        },
+        {
+          "name": "write_github_summary",
+          "kind": "function",
+          "line": 70
+        },
+        {
+          "name": "gate_exit_code",
+          "kind": "function",
+          "line": 87
+        },
+        {
+          "name": "serialize_gate_verdict",
+          "kind": "function",
+          "line": 95
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/gate/verdict.py"
+      ],
+      "external_deps": [],
+      "churn": 4,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/gate/verdict.py",
+      "language": "Python",
+      "loc": 209,
+      "blank": 42,
+      "comments": 1,
+      "size_bytes": 9290,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 14,
+      "summary": "Deployment gate contracts and evaluation.",
+      "symbols": [
+        {
+          "name": "GateVerdict",
+          "kind": "class",
+          "line": 46
+        },
+        {
+          "name": "bootstrap_delta_ci",
+          "kind": "function",
+          "line": 74
+        },
+        {
+          "name": "select_decision_metric",
+          "kind": "function",
+          "line": 136
+        },
+        {
+          "name": "evaluate_gate",
+          "kind": "function",
+          "line": 182
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/metrics/stats.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/multivariate.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pydantic"
+      ],
+      "churn": 5,
+      "fan_in": 3,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/__init__.py",
+      "language": "Python",
+      "loc": 25,
+      "blank": 6,
+      "comments": 1,
+      "size_bytes": 860,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan instrumentation package.",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 7,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/exporters.py",
+      "language": "Python",
+      "loc": 32,
+      "blank": 15,
+      "comments": 1,
+      "size_bytes": 1347,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "BaseExporter",
+          "kind": "class",
+          "line": 10
+        },
+        {
+          "name": "InMemoryExporter",
+          "kind": "class",
+          "line": 23
+        },
+        {
+          "name": "ConsoleExporter",
+          "kind": "class",
+          "line": 39
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 4,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/otel/__init__.py",
+      "language": "Python",
+      "loc": 23,
+      "blank": 5,
+      "comments": 1,
+      "size_bytes": 1216,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "OpenTelemetry integration adapters and semantic convention helpers for NiriZan.",
+      "symbols": [],
+      "internal_deps": [
+        "src/nirizan/instrumentation/otel/_id_mapping.py",
+        "src/nirizan/instrumentation/otel/semconv.py"
+      ],
+      "external_deps": [],
+      "churn": 4,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/otel/_id_mapping.py",
+      "language": "Python",
+      "loc": 122,
+      "blank": 34,
+      "comments": 11,
+      "size_bytes": 7254,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 9,
+      "summary": "Identifier mapping utilities between NiriZan UUIDs and OpenTelemetry IDs.",
+      "symbols": [
+        {
+          "name": "is_valid_otel_trace_id",
+          "kind": "function",
+          "line": 38
+        },
+        {
+          "name": "is_valid_otel_span_id",
+          "kind": "function",
+          "line": 51
+        },
+        {
+          "name": "uuid_to_otel_trace_id",
+          "kind": "function",
+          "line": 64
+        },
+        {
+          "name": "otel_trace_id_to_uuid",
+          "kind": "function",
+          "line": 76
+        },
+        {
+          "name": "otel_trace_id_to_derived_uuid",
+          "kind": "function",
+          "line": 94
+        },
+        {
+          "name": "uuid_to_otel_span_id",
+          "kind": "function",
+          "line": 123
+        },
+        {
+          "name": "otel_span_id_to_uuid",
+          "kind": "function",
+          "line": 142
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 5,
+      "fan_in": 3,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/otel/from_otel.py",
+      "language": "Python",
+      "loc": 1362,
+      "blank": 236,
+      "comments": 99,
+      "size_bytes": 71218,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 233,
+      "summary": "OpenTelemetry span processor that assembles NiriZan Traces from OTel spans.",
+      "symbols": [
+        {
+          "name": "StatReason",
+          "kind": "class",
+          "line": 114
+        },
+        {
+          "name": "ProcessorConfig",
+          "kind": "class",
+          "line": 142
+        },
+        {
+          "name": "ThreadSafeTraceSink",
+          "kind": "class",
+          "line": 260
+        },
+        {
+          "name": "NiriZanSpanProcessor",
+          "kind": "class",
+          "line": 773
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/instrumentation/otel/_id_mapping.py",
+        "src/nirizan/instrumentation/otel/semconv.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "opentelemetry",
+        "pydantic"
+      ],
+      "churn": 32,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/otel/semconv.py",
+      "language": "Python",
+      "loc": 242,
+      "blank": 53,
+      "comments": 82,
+      "size_bytes": 15641,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 16,
+      "summary": "Semantic conventions and attribute helpers for OpenTelemetry integration.",
+      "symbols": [
+        {
+          "name": "truncate_attribute_value",
+          "kind": "function",
+          "line": 201
+        },
+        {
+          "name": "encode_sequence_key",
+          "kind": "function",
+          "line": 235
+        },
+        {
+          "name": "decode_sequence_key",
+          "kind": "function",
+          "line": 248
+        },
+        {
+          "name": "is_sequence_key",
+          "kind": "function",
+          "line": 255
+        },
+        {
+          "name": "dumps_attribute_json",
+          "kind": "function",
+          "line": 267
+        },
+        {
+          "name": "encode_sequence_attribute_value",
+          "kind": "function",
+          "line": 305
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 13,
+      "fan_in": 3,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/otel/to_otel.py",
+      "language": "Python",
+      "loc": 442,
+      "blank": 88,
+      "comments": 10,
+      "size_bytes": 20984,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 71,
+      "summary": "OpenTelemetry trace exporter for NiriZan.",
+      "symbols": [
+        {
+          "name": "OTelExporterConfig",
+          "kind": "class",
+          "line": 115
+        },
+        {
+          "name": "convert_span_to_otel_attributes",
+          "kind": "function",
+          "line": 257
+        },
+        {
+          "name": "export_span_to_otel",
+          "kind": "function",
+          "line": 332
+        },
+        {
+          "name": "export_trace_to_otel",
+          "kind": "function",
+          "line": 432
+        },
+        {
+          "name": "NiriZanToOTelExporter",
+          "kind": "class",
+          "line": 488
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/__init__.py",
+        "src/nirizan/_logging.py",
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/otel/_id_mapping.py",
+        "src/nirizan/instrumentation/otel/semconv.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "opentelemetry",
+        "pydantic"
+      ],
+      "churn": 18,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/sdk.py",
+      "language": "Python",
+      "loc": 85,
+      "blank": 29,
+      "comments": 1,
+      "size_bytes": 4217,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 8,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "init_tracer",
+          "kind": "function",
+          "line": 22
+        },
+        {
+          "name": "get_tracer",
+          "kind": "function",
+          "line": 31
+        },
+        {
+          "name": "start_session",
+          "kind": "function",
+          "line": 36
+        },
+        {
+          "name": "trace_span",
+          "kind": "function",
+          "line": 53
+        },
+        {
+          "name": "planning",
+          "kind": "function",
+          "line": 86
+        },
+        {
+          "name": "retrieval",
+          "kind": "function",
+          "line": 94
+        },
+        {
+          "name": "generation",
+          "kind": "function",
+          "line": 102
+        },
+        {
+          "name": "tool_use",
+          "kind": "function",
+          "line": 110
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/instrumentation/tracer.py"
+      ],
+      "external_deps": [],
+      "churn": 12,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/sessions.py",
+      "language": "Python",
+      "loc": 12,
+      "blank": 6,
+      "comments": 1,
+      "size_bytes": 568,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "Session",
+          "kind": "class",
+          "line": 10
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 2,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/spans.py",
+      "language": "Python",
+      "loc": 65,
+      "blank": 17,
+      "comments": 13,
+      "size_bytes": 4167,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 7,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "SpanKind",
+          "kind": "class",
+          "line": 25
+        },
+        {
+          "name": "Span",
+          "kind": "class",
+          "line": 34
+        },
+        {
+          "name": "Trace",
+          "kind": "class",
+          "line": 51
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 7,
+      "fan_in": 15,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/instrumentation/tracer.py",
+      "language": "Python",
+      "loc": 105,
+      "blank": 21,
+      "comments": 9,
+      "size_bytes": 5024,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 11,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "SpanHandle",
+          "kind": "class",
+          "line": 26
+        },
+        {
+          "name": "Tracer",
+          "kind": "class",
+          "line": 33
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [],
+      "churn": 7,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/__init__.py",
+      "language": "Python",
+      "loc": 97,
+      "blank": 11,
+      "comments": 6,
+      "size_bytes": 4182,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan metrics package.",
+      "symbols": [],
+      "internal_deps": [
+        "src/nirizan/metrics/statistical_gating.py",
+        "src/nirizan/metrics/stats.py"
+      ],
+      "external_deps": [],
+      "churn": 7,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/base.py",
+      "language": "Python",
+      "loc": 24,
+      "blank": 14,
+      "comments": 1,
+      "size_bytes": 1230,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "MetricResult",
+          "kind": "class",
+          "line": 13
+        },
+        {
+          "name": "Metric",
+          "kind": "class",
+          "line": 26
+        },
+        {
+          "name": "Scorer",
+          "kind": "class",
+          "line": 36
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 2,
+      "fan_in": 7,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/behavioral_anchor.py",
+      "language": "Python",
+      "loc": 56,
+      "blank": 14,
+      "comments": 1,
+      "size_bytes": 2381,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 8,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "BehavioralAnchorMetric",
+          "kind": "class",
+          "line": 12
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/base.py"
+      ],
+      "external_deps": [
+        "numpy"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/lightweight_judge.py",
+      "language": "Python",
+      "loc": 67,
+      "blank": 19,
+      "comments": 1,
+      "size_bytes": 2819,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 4,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "ClassificationModel",
+          "kind": "class",
+          "line": 17
+        },
+        {
+          "name": "RegexClassifier",
+          "kind": "class",
+          "line": 23
+        },
+        {
+          "name": "LightweightJudge",
+          "kind": "class",
+          "line": 34
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/metrics/base.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/llm_judge.py",
+      "language": "Python",
+      "loc": 69,
+      "blank": 19,
+      "comments": 1,
+      "size_bytes": 2714,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 3,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "LLMJudgeResponse",
+          "kind": "class",
+          "line": 17
+        },
+        {
+          "name": "LLMJudge",
+          "kind": "class",
+          "line": 24
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/metrics/base.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/rag_triad.py",
+      "language": "Python",
+      "loc": 90,
+      "blank": 16,
+      "comments": 1,
+      "size_bytes": 3999,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 12,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "RAGTriadMetric",
+          "kind": "class",
+          "line": 13
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/base.py"
+      ],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/statistical_gating.py",
+      "language": "Python",
+      "loc": 149,
+      "blank": 32,
+      "comments": 5,
+      "size_bytes": 6182,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 5,
+      "summary": "Logging-wrapped statistical helpers for the NiriZan metric engine.",
+      "symbols": [
+        {
+          "name": "validate_scores",
+          "kind": "function",
+          "line": 41
+        },
+        {
+          "name": "mann_whitney_regression",
+          "kind": "function",
+          "line": 46
+        },
+        {
+          "name": "bootstrap_delta_ci",
+          "kind": "function",
+          "line": 74
+        },
+        {
+          "name": "holm_bonferroni",
+          "kind": "function",
+          "line": 121
+        },
+        {
+          "name": "approximate_sample_size",
+          "kind": "function",
+          "line": 146
+        },
+        {
+          "name": "calibrate_gold_set",
+          "kind": "function",
+          "line": 172
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/metrics/stats.py"
+      ],
+      "external_deps": [
+        "numpy"
+      ],
+      "churn": 5,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/metrics/stats.py",
+      "language": "Python",
+      "loc": 497,
+      "blank": 97,
+      "comments": 8,
+      "size_bytes": 23880,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 51,
+      "summary": "Centralized statistical utilities for NiriZan metrics, regression, and gates.",
+      "symbols": [
+        {
+          "name": "validate_scores",
+          "kind": "function",
+          "line": 42
+        },
+        {
+          "name": "validate_score_matrix",
+          "kind": "function",
+          "line": 57
+        },
+        {
+          "name": "cohens_d",
+          "kind": "function",
+          "line": 119
+        },
+        {
+          "name": "bootstrap_delta_ci",
+          "kind": "function",
+          "line": 142
+        },
+        {
+          "name": "mann_whitney_regression",
+          "kind": "function",
+          "line": 174
+        },
+        {
+          "name": "holm_bonferroni",
+          "kind": "function",
+          "line": 202
+        },
+        {
+          "name": "calculate_sample_size",
+          "kind": "function",
+          "line": 234
+        },
+        {
+          "name": "compute_calibration_metrics",
+          "kind": "function",
+          "line": 257
+        },
+        {
+          "name": "permutation_p_value",
+          "kind": "function",
+          "line": 279
+        },
+        {
+          "name": "permutation_test",
+          "kind": "function",
+          "line": 307
+        },
+        {
+          "name": "scale_logvar_statistic",
+          "kind": "function",
+          "line": 386
+        },
+        {
+          "name": "scale_logvar_test",
+          "kind": "function",
+          "line": 421
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "scipy"
+      ],
+      "churn": 2,
+      "fan_in": 7,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/orchestrator/__init__.py",
+      "language": "Python",
+      "loc": 35,
+      "blank": 6,
+      "comments": 1,
+      "size_bytes": 1614,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan orchestrator package.",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 4,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/orchestrator/collector.py",
+      "language": "Python",
+      "loc": 80,
+      "blank": 20,
+      "comments": 4,
+      "size_bytes": 3892,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 9,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "TraceSink",
+          "kind": "class",
+          "line": 36
+        },
+        {
+          "name": "TraceCollector",
+          "kind": "class",
+          "line": 42
+        },
+        {
+          "name": "CollectorExporter",
+          "kind": "class",
+          "line": 97
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [],
+      "churn": 7,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/orchestrator/dispatcher.py",
+      "language": "Python",
+      "loc": 17,
+      "blank": 6,
+      "comments": 1,
+      "size_bytes": 935,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 2,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "MetricDispatcher",
+          "kind": "class",
+          "line": 8
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/base.py"
+      ],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/orchestrator/loop_sink.py",
+      "language": "Python",
+      "loc": 58,
+      "blank": 18,
+      "comments": 2,
+      "size_bytes": 3249,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 3,
+      "summary": "Thread-safe adapter from the OTel bridge's sync sink interface to an",
+      "symbols": [
+        {
+          "name": "LoopTraceSink",
+          "kind": "class",
+          "line": 40
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [],
+      "churn": 4,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/orchestrator/scheduler.py",
+      "language": "Python",
+      "loc": 53,
+      "blank": 18,
+      "comments": 3,
+      "size_bytes": 2247,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 1,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "TraceSource",
+          "kind": "class",
+          "line": 18
+        },
+        {
+          "name": "RunSink",
+          "kind": "class",
+          "line": 28
+        },
+        {
+          "name": "RunScheduler",
+          "kind": "class",
+          "line": 38
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/orchestrator/dispatcher.py",
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [],
+      "churn": 4,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/regression/__init__.py",
+      "language": "Python",
+      "loc": 51,
+      "blank": 8,
+      "comments": 1,
+      "size_bytes": 2012,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan regression package.",
+      "symbols": [],
+      "internal_deps": [
+        "src/nirizan/regression/comparator.py"
+      ],
+      "external_deps": [],
+      "churn": 6,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/regression/comparator.py",
+      "language": "Python",
+      "loc": 206,
+      "blank": 45,
+      "comments": 1,
+      "size_bytes": 7362,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 14,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "RegressionSeverity",
+          "kind": "class",
+          "line": 24
+        },
+        {
+          "name": "RegressionVerdict",
+          "kind": "class",
+          "line": 30
+        },
+        {
+          "name": "mean_delta",
+          "kind": "function",
+          "line": 43
+        },
+        {
+          "name": "classify_severity",
+          "kind": "function",
+          "line": 50
+        },
+        {
+          "name": "BaselineComparator",
+          "kind": "class",
+          "line": 75
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/metrics/stats.py",
+        "src/nirizan/regression/thresholds.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pydantic"
+      ],
+      "churn": 4,
+      "fan_in": 4,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/regression/multivariate.py",
+      "language": "Python",
+      "loc": 547,
+      "blank": 98,
+      "comments": 43,
+      "size_bytes": 26841,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 43,
+      "summary": "Multivariate structure-track regression detection.",
+      "symbols": [
+        {
+          "name": "MultivariateMode",
+          "kind": "class",
+          "line": 58
+        },
+        {
+          "name": "MultivariateMethod",
+          "kind": "class",
+          "line": 71
+        },
+        {
+          "name": "MultivariateConfig",
+          "kind": "class",
+          "line": 83
+        },
+        {
+          "name": "InsufficientDataError",
+          "kind": "class",
+          "line": 117
+        },
+        {
+          "name": "ScoreMatrix",
+          "kind": "class",
+          "line": 126
+        },
+        {
+          "name": "MultivariateVerdict",
+          "kind": "class",
+          "line": 255
+        },
+        {
+          "name": "classify_structure_severity",
+          "kind": "function",
+          "line": 290
+        },
+        {
+          "name": "apply_mode",
+          "kind": "function",
+          "line": 320
+        },
+        {
+          "name": "derive_permutation_seed",
+          "kind": "function",
+          "line": 343
+        },
+        {
+          "name": "MultivariateComparator",
+          "kind": "class",
+          "line": 370
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/metrics/base.py",
+        "src/nirizan/metrics/stats.py",
+        "src/nirizan/regression/comparator.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pydantic"
+      ],
+      "churn": 1,
+      "fan_in": 2,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/regression/thresholds.py",
+      "language": "Python",
+      "loc": 64,
+      "blank": 19,
+      "comments": 1,
+      "size_bytes": 2588,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 5,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "validate_scores",
+          "kind": "function",
+          "line": 22
+        },
+        {
+          "name": "mann_whitney_regression",
+          "kind": "function",
+          "line": 31
+        },
+        {
+          "name": "holm_bonferroni",
+          "kind": "function",
+          "line": 64
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/metrics/stats.py"
+      ],
+      "external_deps": [
+        "numpy"
+      ],
+      "churn": 3,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/reporting/__init__.py",
+      "language": "Python",
+      "loc": 36,
+      "blank": 6,
+      "comments": 1,
+      "size_bytes": 1534,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan reporting package.",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 5,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/reporting/dashboard.py",
+      "language": "Python",
+      "loc": 109,
+      "blank": 19,
+      "comments": 4,
+      "size_bytes": 5809,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 7,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "DashboardSnapshot",
+          "kind": "class",
+          "line": 22
+        },
+        {
+          "name": "assemble_dashboard_snapshot",
+          "kind": "function",
+          "line": 51
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/gate/verdict.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/multivariate.py",
+        "src/nirizan/reporting/health_score.py",
+        "src/nirizan/reporting/judge_reliability.py",
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/reporting/health_score.py",
+      "language": "Python",
+      "loc": 18,
+      "blank": 5,
+      "comments": 1,
+      "size_bytes": 761,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "compute_system_health_score",
+          "kind": "function",
+          "line": 7
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/reporting/judge_reliability.py",
+      "language": "Python",
+      "loc": 141,
+      "blank": 31,
+      "comments": 6,
+      "size_bytes": 6622,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 23,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "JudgeReliabilityStatus",
+          "kind": "class",
+          "line": 17
+        },
+        {
+          "name": "JudgeReliabilityMetrics",
+          "kind": "class",
+          "line": 24
+        },
+        {
+          "name": "judge_score_delta_series",
+          "kind": "function",
+          "line": 56
+        },
+        {
+          "name": "system_score_delta_series",
+          "kind": "function",
+          "line": 66
+        },
+        {
+          "name": "compute_judge_reliability",
+          "kind": "function",
+          "line": 76
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 2,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/storage/__init__.py",
+      "language": "Python",
+      "loc": 32,
+      "blank": 6,
+      "comments": 1,
+      "size_bytes": 1348,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan storage package.",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 4,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/storage/baselines.py",
+      "language": "Python",
+      "loc": 81,
+      "blank": 19,
+      "comments": 1,
+      "size_bytes": 3711,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 4,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "BaselineRepository",
+          "kind": "class",
+          "line": 14
+        },
+        {
+          "name": "SQLiteBaselineRepository",
+          "kind": "class",
+          "line": 20
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/storage/experiment_store.py",
+      "language": "Python",
+      "loc": 97,
+      "blank": 25,
+      "comments": 1,
+      "size_bytes": 4466,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 8,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "RunDiff",
+          "kind": "class",
+          "line": 16
+        },
+        {
+          "name": "ExperimentStore",
+          "kind": "class",
+          "line": 26
+        },
+        {
+          "name": "SQLiteExperimentStore",
+          "kind": "class",
+          "line": 32
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/storage/models.py",
+      "language": "Python",
+      "loc": 166,
+      "blank": 38,
+      "comments": 3,
+      "size_bytes": 7777,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 16,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "SpanRecord",
+          "kind": "class",
+          "line": 86
+        },
+        {
+          "name": "TraceRecord",
+          "kind": "class",
+          "line": 132
+        },
+        {
+          "name": "Run",
+          "kind": "class",
+          "line": 183
+        },
+        {
+          "name": "Baseline",
+          "kind": "class",
+          "line": 197
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/base.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 16,
+      "fan_in": 5,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/storage/run_repository.py",
+      "language": "Python",
+      "loc": 16,
+      "blank": 10,
+      "comments": 1,
+      "size_bytes": 820,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "RunRepository",
+          "kind": "class",
+          "line": 10
+        },
+        {
+          "name": "InMemoryRunRepository",
+          "kind": "class",
+          "line": 17
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/storage/session_repository.py",
+      "language": "Python",
+      "loc": 16,
+      "blank": 10,
+      "comments": 1,
+      "size_bytes": 881,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "SessionRepository",
+          "kind": "class",
+          "line": 10
+        },
+        {
+          "name": "InMemorySessionRepository",
+          "kind": "class",
+          "line": 17
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/sessions.py"
+      ],
+      "external_deps": [],
+      "churn": 2,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/storage/trace_repository.py",
+      "language": "Python",
+      "loc": 393,
+      "blank": 49,
+      "comments": 40,
+      "size_bytes": 21931,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 36,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "BaseTraceRepository",
+          "kind": "class",
+          "line": 125
+        },
+        {
+          "name": "SQLiteTraceRepository",
+          "kind": "class",
+          "line": 163
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [],
+      "churn": 16,
+      "fan_in": 1,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/trust/__init__.py",
+      "language": "Python",
+      "loc": 32,
+      "blank": 6,
+      "comments": 1,
+      "size_bytes": 1335,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "NiriZan trust package.",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 6,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/trust/anchor_set.py",
+      "language": "Python",
+      "loc": 14,
+      "blank": 7,
+      "comments": 1,
+      "size_bytes": 533,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "AnchorItem",
+          "kind": "class",
+          "line": 8
+        },
+        {
+          "name": "AnchorSet",
+          "kind": "class",
+          "line": 17
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": "nirizan"
+    },
+    {
+      "path": "src/nirizan/trust/attribution.py",
+      "language": "Python",
+      "loc": 199,
+      "blank": 39,
+      "comments": 20,
+      "size_bytes": 9970,
+      "is_test": false,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 19,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "DriftAttribution",
+          "kind": "class",
+          "line": 18
+        },
+        {
+          "name": "AttributionVerdict",
+          "kind": "class",
+          "line": 26
+        },
+        {
+          "name": "AttributionEngine",
+          "kind": "class",
+          "line": 43
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/stats.py"
+      ],
+      "external_deps": [
+        "pydantic"
+      ],
+      "churn": 3,
+      "fan_in": 3,
+      "component": "nirizan"
+    },
+    {
+      "path": "tests/conftest.py",
+      "language": "Python",
+      "loc": 15,
+      "blank": 5,
+      "comments": 1,
+      "size_bytes": 712,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "Fixtures shared by more than one test module.",
+      "symbols": [
+        {
+          "name": "fresh_legacy_latch",
+          "kind": "function",
+          "line": 11
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/gate/test_ci.py",
+      "language": "Python",
+      "loc": 264,
+      "blank": 60,
+      "comments": 27,
+      "size_bytes": 11850,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 4,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "mock_verdict_pass",
+          "kind": "function",
+          "line": 30
+        },
+        {
+          "name": "mock_verdict_block",
+          "kind": "function",
+          "line": 52
+        },
+        {
+          "name": "mock_verdict_with_multivariate",
+          "kind": "function",
+          "line": 97
+        },
+        {
+          "name": "test_passed_gate_returns_zero_exit_code",
+          "kind": "function",
+          "line": 138
+        },
+        {
+          "name": "test_blocked_gate_returns_one_exit_code",
+          "kind": "function",
+          "line": 150
+        },
+        {
+          "name": "test_gate_summary_contains_metric_results",
+          "kind": "function",
+          "line": 167
+        },
+        {
+          "name": "test_gate_summary_omits_structure_table_when_no_multivariate",
+          "kind": "function",
+          "line": 176
+        },
+        {
+          "name": "test_gate_summary_omits_structure_table_for_empty_list",
+          "kind": "function",
+          "line": 188
+        },
+        {
+          "name": "test_gate_summary_renders_structure_table",
+          "kind": "function",
+          "line": 202
+        },
+        {
+          "name": "test_gate_summary_structure_table_includes_severities",
+          "kind": "function",
+          "line": 214
+        },
+        {
+          "name": "test_gate_summary_structure_table_formats_p_value_and_effect",
+          "kind": "function",
+          "line": 226
+        },
+        {
+          "name": "test_gate_summary_structure_table_marks_inconclusive",
+          "kind": "function",
+          "line": 238
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/gate/ci.py",
+        "src/nirizan/gate/verdict.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/multivariate.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/gate/test_verdict.py",
+      "language": "Python",
+      "loc": 376,
+      "blank": 87,
+      "comments": 13,
+      "size_bytes": 16489,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 2,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "sample_verdict_none",
+          "kind": "function",
+          "line": 35
+        },
+        {
+          "name": "sample_verdict_warning",
+          "kind": "function",
+          "line": 48
+        },
+        {
+          "name": "sample_verdict_blocking",
+          "kind": "function",
+          "line": 61
+        },
+        {
+          "name": "test_blocking_regression_fails_gate",
+          "kind": "function",
+          "line": 101
+        },
+        {
+          "name": "test_warning_regression_passes_gate",
+          "kind": "function",
+          "line": 120
+        },
+        {
+          "name": "test_decision_metric_prefers_blocking_regression",
+          "kind": "function",
+          "line": 141
+        },
+        {
+          "name": "test_decision_metric_breaks_ties_with_effect_size",
+          "kind": "function",
+          "line": 157
+        },
+        {
+          "name": "test_gate_contains_bootstrap_confidence_interval",
+          "kind": "function",
+          "line": 177
+        },
+        {
+          "name": "test_bootstrap_delta_ci_validation",
+          "kind": "function",
+          "line": 200
+        },
+        {
+          "name": "test_gate_rejects_mixed_univariate_comparison_identities",
+          "kind": "function",
+          "line": 211
+        },
+        {
+          "name": "test_gate_rejects_mixed_multivariate_comparison_identity",
+          "kind": "function",
+          "line": 226
+        },
+        {
+          "name": "test_gate_accepts_matching_comparison_identities",
+          "kind": "function",
+          "line": 246
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/gate/verdict.py",
+        "src/nirizan/metrics/stats.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/multivariate.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 5,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/otel/test_conversion_roundtrip_isolation.py",
+      "language": "Python",
+      "loc": 762,
+      "blank": 155,
+      "comments": 13,
+      "size_bytes": 31733,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 37,
+      "summary": "L6 isolation layer: NiriZan -> OTel -> NiriZan round-trip fidelity.",
+      "symbols": [
+        {
+          "name": "RecordingSink",
+          "kind": "class",
+          "line": 52
+        },
+        {
+          "name": "make_trace",
+          "kind": "function",
+          "line": 60
+        },
+        {
+          "name": "roundtrip",
+          "kind": "function",
+          "line": 101
+        },
+        {
+          "name": "test_roundtrip_preserves_span_names_and_count",
+          "kind": "function",
+          "line": 124
+        },
+        {
+          "name": "test_roundtrip_preserves_parent_links",
+          "kind": "function",
+          "line": 133
+        },
+        {
+          "name": "test_roundtrip_preserves_span_kinds",
+          "kind": "function",
+          "line": 142
+        },
+        {
+          "name": "test_roundtrip_recovers_the_stashed_nirizan_trace_id",
+          "kind": "function",
+          "line": 152
+        },
+        {
+          "name": "test_roundtrip_recovers_the_stashed_session_id",
+          "kind": "function",
+          "line": 162
+        },
+        {
+          "name": "test_roundtrip_preserves_payloads_when_capture_is_enabled",
+          "kind": "function",
+          "line": 171
+        },
+        {
+          "name": "test_roundtrip_withholds_payloads_by_default",
+          "kind": "function",
+          "line": 181
+        },
+        {
+          "name": "test_roundtrip_preserves_scalar_attributes",
+          "kind": "function",
+          "line": 199
+        },
+        {
+          "name": "test_roundtrip_of_a_single_span_trace",
+          "kind": "function",
+          "line": 209
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/otel/from_otel.py",
+        "src/nirizan/instrumentation/otel/semconv.py",
+        "src/nirizan/instrumentation/otel/to_otel.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "opentelemetry",
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/otel/test_from_otel.py",
+      "language": "Python",
+      "loc": 2731,
+      "blank": 830,
+      "comments": 55,
+      "size_bytes": 141012,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 125,
+      "summary": "Tests for the OTel -> NiriZan span processor (``from_otel.py``).",
+      "symbols": [
+        {
+          "name": "make_span",
+          "kind": "function",
+          "line": 175
+        },
+        {
+          "name": "buffer_of",
+          "kind": "function",
+          "line": 231
+        },
+        {
+          "name": "FakeClock",
+          "kind": "class",
+          "line": 239
+        },
+        {
+          "name": "RecordingSink",
+          "kind": "class",
+          "line": 255
+        },
+        {
+          "name": "BlockingSink",
+          "kind": "class",
+          "line": 272
+        },
+        {
+          "name": "wait_until",
+          "kind": "function",
+          "line": 288
+        },
+        {
+          "name": "span_names",
+          "kind": "function",
+          "line": 301
+        },
+        {
+          "name": "by_name",
+          "kind": "function",
+          "line": 306
+        },
+        {
+          "name": "sink",
+          "kind": "function",
+          "line": 317
+        },
+        {
+          "name": "clock",
+          "kind": "function",
+          "line": 323
+        },
+        {
+          "name": "make_processor",
+          "kind": "function",
+          "line": 329
+        },
+        {
+          "name": "make_inert",
+          "kind": "function",
+          "line": 345
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/otel/_id_mapping.py",
+        "src/nirizan/instrumentation/otel/from_otel.py",
+        "src/nirizan/instrumentation/otel/semconv.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "opentelemetry",
+        "pydantic",
+        "pytest"
+      ],
+      "churn": 20,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/otel/test_id_mapping.py",
+      "language": "Python",
+      "loc": 331,
+      "blank": 123,
+      "comments": 46,
+      "size_bytes": 20324,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 7,
+      "summary": "Unit tests for NiriZan <-> OpenTelemetry identifier mapping utilities.",
+      "symbols": [
+        {
+          "name": "test_span_id_namespace_constant_is_frozen",
+          "kind": "function",
+          "line": 61
+        },
+        {
+          "name": "test_max_id_constants_have_correct_bit_widths",
+          "kind": "function",
+          "line": 71
+        },
+        {
+          "name": "test_is_valid_otel_trace_id_accepts_valid_values",
+          "kind": "function",
+          "line": 86
+        },
+        {
+          "name": "test_is_valid_otel_trace_id_rejects_out_of_range_ints",
+          "kind": "function",
+          "line": 100
+        },
+        {
+          "name": "test_is_valid_otel_trace_id_rejects_non_int_types",
+          "kind": "function",
+          "line": 109
+        },
+        {
+          "name": "test_is_valid_otel_span_id_accepts_valid_values",
+          "kind": "function",
+          "line": 129
+        },
+        {
+          "name": "test_is_valid_otel_span_id_rejects_out_of_range_ints",
+          "kind": "function",
+          "line": 138
+        },
+        {
+          "name": "test_is_valid_otel_span_id_rejects_non_int_types",
+          "kind": "function",
+          "line": 147
+        },
+        {
+          "name": "test_uuid_to_otel_trace_id_returns_uuid_int_value",
+          "kind": "function",
+          "line": 157
+        },
+        {
+          "name": "test_uuid_to_otel_trace_id_rejects_all_zero_uuid",
+          "kind": "function",
+          "line": 164
+        },
+        {
+          "name": "test_otel_trace_id_to_uuid_returns_uuid_with_matching_int",
+          "kind": "function",
+          "line": 170
+        },
+        {
+          "name": "test_otel_trace_id_to_uuid_rejects_invalid_values",
+          "kind": "function",
+          "line": 178
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/otel/_id_mapping.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 5,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/otel/test_processor_lifecycle_isolation.py",
+      "language": "Python",
+      "loc": 330,
+      "blank": 100,
+      "comments": 28,
+      "size_bytes": 17316,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 14,
+      "summary": "L5 isolation layer: buffer caps and stats are honored on *every* intake path.",
+      "symbols": [
+        {
+          "name": "make_span",
+          "kind": "function",
+          "line": 54
+        },
+        {
+          "name": "RecordingSink",
+          "kind": "class",
+          "line": 82
+        },
+        {
+          "name": "FakeClock",
+          "kind": "class",
+          "line": 94
+        },
+        {
+          "name": "sink",
+          "kind": "function",
+          "line": 103
+        },
+        {
+          "name": "make_inert",
+          "kind": "function",
+          "line": 108
+        },
+        {
+          "name": "queue_backlog",
+          "kind": "function",
+          "line": 123
+        },
+        {
+          "name": "test_shutdown_drain_keeps_the_trace_count_within_its_cap",
+          "kind": "function",
+          "line": 134
+        },
+        {
+          "name": "test_shutdown_drain_keeps_the_span_count_within_its_cap",
+          "kind": "function",
+          "line": 167
+        },
+        {
+          "name": "test_shutdown_drain_delivers_every_queued_span_exactly_once",
+          "kind": "function",
+          "line": 189
+        },
+        {
+          "name": "test_shutdown_drain_flushes_pending_force_flush_events_after_enforcing_the_cap",
+          "kind": "function",
+          "line": 206
+        },
+        {
+          "name": "test_shutdown_drain_is_a_no_op_on_an_empty_queue",
+          "kind": "function",
+          "line": 222
+        },
+        {
+          "name": "test_the_live_path_still_enforces_the_cap_after_each_item",
+          "kind": "function",
+          "line": 234
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/otel/from_otel.py",
+        "src/nirizan/instrumentation/otel/semconv.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "opentelemetry",
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/otel/test_semconv.py",
+      "language": "Python",
+      "loc": 348,
+      "blank": 144,
+      "comments": 25,
+      "size_bytes": 20556,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 20,
+      "summary": "Unit tests for OpenTelemetry semantic conventions and attribute encoding helpers.",
+      "symbols": [
+        {
+          "name": "test_prefix_and_suffix_constants_are_frozen",
+          "kind": "function",
+          "line": 43
+        },
+        {
+          "name": "test_max_attr_value_length_default_is_1024",
+          "kind": "function",
+          "line": 53
+        },
+        {
+          "name": "test_semconv_version_has_semver_format",
+          "kind": "function",
+          "line": 58
+        },
+        {
+          "name": "test_persisted_provenance_values_are_frozen",
+          "kind": "function",
+          "line": 68
+        },
+        {
+          "name": "test_span_id_source_aliases_match_neutral_names",
+          "kind": "function",
+          "line": 74
+        },
+        {
+          "name": "test_provider_name_and_legacy_system_keys_are_distinct",
+          "kind": "function",
+          "line": 80
+        },
+        {
+          "name": "test_instrumentation_scope_name_is_frozen",
+          "kind": "function",
+          "line": 87
+        },
+        {
+          "name": "test_all_exports_exist_and_are_sorted",
+          "kind": "function",
+          "line": 92
+        },
+        {
+          "name": "test_truncate_attribute_value_under_limit_returns_input_unchanged",
+          "kind": "function",
+          "line": 106
+        },
+        {
+          "name": "test_truncate_attribute_value_exactly_at_limit_returns_input_unchanged",
+          "kind": "function",
+          "line": 111
+        },
+        {
+          "name": "test_truncate_attribute_value_one_over_limit_truncates",
+          "kind": "function",
+          "line": 117
+        },
+        {
+          "name": "test_truncate_attribute_value_preserves_unicode_code_points",
+          "kind": "function",
+          "line": 128
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/otel/semconv.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 5,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/otel/test_to_otel.py",
+      "language": "Python",
+      "loc": 1285,
+      "blank": 479,
+      "comments": 56,
+      "size_bytes": 74216,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 73,
+      "summary": "Tests for the NiriZan -> OpenTelemetry exporter (``to_otel.py``).",
+      "symbols": [
+        {
+          "name": "next_id",
+          "kind": "function",
+          "line": 137
+        },
+        {
+          "name": "nspan",
+          "kind": "function",
+          "line": 142
+        },
+        {
+          "name": "ntrace",
+          "kind": "function",
+          "line": 170
+        },
+        {
+          "name": "OTel",
+          "kind": "class",
+          "line": 182
+        },
+        {
+          "name": "otel",
+          "kind": "function",
+          "line": 211
+        },
+        {
+          "name": "span_context_of",
+          "kind": "function",
+          "line": 218
+        },
+        {
+          "name": "attr_values",
+          "kind": "function",
+          "line": 225
+        },
+        {
+          "name": "test_config_defaults_are_privacy_first_and_backward_compatible",
+          "kind": "function",
+          "line": 235
+        },
+        {
+          "name": "test_config_is_immutable",
+          "kind": "function",
+          "line": 244
+        },
+        {
+          "name": "test_config_is_strict_about_types",
+          "kind": "function",
+          "line": 257
+        },
+        {
+          "name": "test_config_rejects_unknown_settings_so_typos_are_not_silently_ignored",
+          "kind": "function",
+          "line": 263
+        },
+        {
+          "name": "test_exporter_exposes_the_config_it_was_built_with",
+          "kind": "function",
+          "line": 269
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/__init__.py",
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/otel/_id_mapping.py",
+        "src/nirizan/instrumentation/otel/from_otel.py",
+        "src/nirizan/instrumentation/otel/semconv.py",
+        "src/nirizan/instrumentation/otel/to_otel.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/instrumentation/tracer.py"
+      ],
+      "external_deps": [
+        "opentelemetry",
+        "pydantic",
+        "pytest"
+      ],
+      "churn": 13,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/otel/test_tracer_exporter_isolation.py",
+      "language": "Python",
+      "loc": 507,
+      "blank": 123,
+      "comments": 20,
+      "size_bytes": 24705,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 14,
+      "summary": "L7 isolation layer: both bridge directions wired to one provider.",
+      "symbols": [
+        {
+          "name": "RecordingSink",
+          "kind": "class",
+          "line": 62
+        },
+        {
+          "name": "Bridge",
+          "kind": "class",
+          "line": 79
+        },
+        {
+          "name": "make_bridge",
+          "kind": "function",
+          "line": 96
+        },
+        {
+          "name": "bridge",
+          "kind": "function",
+          "line": 115
+        },
+        {
+          "name": "run_trace",
+          "kind": "function",
+          "line": 121
+        },
+        {
+          "name": "test_exporter_and_processor_on_one_provider_do_not_feed_each_other",
+          "kind": "function",
+          "line": 135
+        },
+        {
+          "name": "test_the_skipped_spans_are_identified_by_their_instrumentation_scope",
+          "kind": "function",
+          "line": 153
+        },
+        {
+          "name": "test_own_scope_guard_can_be_disabled_so_one_provider_round_trips",
+          "kind": "function",
+          "line": 171
+        },
+        {
+          "name": "test_the_guard_is_scope_based_not_identity_based",
+          "kind": "function",
+          "line": 197
+        },
+        {
+          "name": "test_foreign_scope_spans_are_still_ingested_on_a_shared_provider",
+          "kind": "function",
+          "line": 222
+        },
+        {
+          "name": "test_export_after_provider_shutdown_is_silent_and_drops_the_trace",
+          "kind": "function",
+          "line": 243
+        },
+        {
+          "name": "test_shutting_the_processor_down_first_leaves_the_export_side_working",
+          "kind": "function",
+          "line": 256
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/otel/from_otel.py",
+        "src/nirizan/instrumentation/otel/semconv.py",
+        "src/nirizan/instrumentation/otel/to_otel.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/instrumentation/tracer.py",
+        "src/nirizan/orchestrator/collector.py",
+        "src/nirizan/orchestrator/loop_sink.py",
+        "src/nirizan/storage/trace_repository.py"
+      ],
+      "external_deps": [
+        "opentelemetry",
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/test_exporters.py",
+      "language": "Python",
+      "loc": 40,
+      "blank": 11,
+      "comments": 0,
+      "size_bytes": 1417,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "sample_trace",
+          "kind": "function",
+          "line": 11
+        },
+        {
+          "name": "test_in_memory_exporter",
+          "kind": "function",
+          "line": 31
+        },
+        {
+          "name": "test_console_exporter",
+          "kind": "function",
+          "line": 45
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/test_sdk.py",
+      "language": "Python",
+      "loc": 74,
+      "blank": 21,
+      "comments": 1,
+      "size_bytes": 2723,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 3,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_sdk_decorator_nested_tracing",
+          "kind": "function",
+          "line": 20
+        },
+        {
+          "name": "test_sdk_convenience_decorators_and_payloads",
+          "kind": "function",
+          "line": 50
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/sdk.py",
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 4,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/test_spans.py",
+      "language": "Python",
+      "loc": 72,
+      "blank": 17,
+      "comments": 1,
+      "size_bytes": 2354,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_span_creation_and_immutability",
+          "kind": "function",
+          "line": 10
+        },
+        {
+          "name": "test_trace_span_id_mismatch_raises",
+          "kind": "function",
+          "line": 34
+        },
+        {
+          "name": "test_trace_spans_of_kind_filtering",
+          "kind": "function",
+          "line": 57
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py"
+      ],
+      "external_deps": [
+        "pydantic",
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/instrumentation/test_tracer.py",
+      "language": "Python",
+      "loc": 43,
+      "blank": 14,
+      "comments": 1,
+      "size_bytes": 1972,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 3,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_tracer_parent_child_linking",
+          "kind": "function",
+          "line": 9
+        },
+        {
+          "name": "test_tracer_attributes_cleaning",
+          "kind": "function",
+          "line": 38
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/exporters.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/instrumentation/tracer.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/integration/test_end_to_end.py",
+      "language": "Python",
+      "loc": 630,
+      "blank": 139,
+      "comments": 50,
+      "size_bytes": 28641,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 12,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "FakeScorer",
+          "kind": "class",
+          "line": 53
+        },
+        {
+          "name": "fake_scorer",
+          "kind": "function",
+          "line": 70
+        },
+        {
+          "name": "db_path",
+          "kind": "function",
+          "line": 75
+        },
+        {
+          "name": "trace_repo",
+          "kind": "function",
+          "line": 84
+        },
+        {
+          "name": "trace_collector",
+          "kind": "function",
+          "line": 91
+        },
+        {
+          "name": "run_repo",
+          "kind": "function",
+          "line": 101
+        },
+        {
+          "name": "metric_dispatcher",
+          "kind": "function",
+          "line": 106
+        },
+        {
+          "name": "run_scheduler",
+          "kind": "function",
+          "line": 114
+        },
+        {
+          "name": "test_end_to_end_rag_pipeline_evaluation",
+          "kind": "function",
+          "line": 132
+        },
+        {
+          "name": "test_end_to_end_agent_session_and_versioning_tagging",
+          "kind": "function",
+          "line": 260
+        },
+        {
+          "name": "test_end_to_end_trace_outside_session_has_no_session_id",
+          "kind": "function",
+          "line": 305
+        },
+        {
+          "name": "test_end_to_end_phase4_statistical_gating_and_ci_summary",
+          "kind": "function",
+          "line": 337
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/gate/ci.py",
+        "src/nirizan/gate/verdict.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/instrumentation/tracer.py",
+        "src/nirizan/metrics/rag_triad.py",
+        "src/nirizan/orchestrator/collector.py",
+        "src/nirizan/orchestrator/dispatcher.py",
+        "src/nirizan/orchestrator/scheduler.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/multivariate.py",
+        "src/nirizan/reporting/dashboard.py",
+        "src/nirizan/reporting/judge_reliability.py",
+        "src/nirizan/storage/baselines.py",
+        "src/nirizan/storage/experiment_store.py",
+        "src/nirizan/storage/models.py",
+        "src/nirizan/storage/run_repository.py",
+        "src/nirizan/storage/trace_repository.py",
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 10,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/metrics/test_behavioral_anchor.py",
+      "language": "Python",
+      "loc": 57,
+      "blank": 15,
+      "comments": 1,
+      "size_bytes": 2110,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "sample_trace",
+          "kind": "function",
+          "line": 12
+        },
+        {
+          "name": "test_behavioral_anchor_metric_aligned",
+          "kind": "function",
+          "line": 33
+        },
+        {
+          "name": "test_behavioral_anchor_metric_drifted",
+          "kind": "function",
+          "line": 56
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/behavioral_anchor.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/metrics/test_init.py",
+      "language": "Python",
+      "loc": 51,
+      "blank": 11,
+      "comments": 1,
+      "size_bytes": 2628,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 1,
+      "summary": "Tests for the public surface of :mod:`nirizan.metrics`.",
+      "symbols": [
+        {
+          "name": "test_package_level_bootstrap_delta_ci_is_canonical_3_tuple",
+          "kind": "function",
+          "line": 26
+        },
+        {
+          "name": "test_package_level_exports_include_new_stats_names",
+          "kind": "function",
+          "line": 45
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/__init__.py",
+        "src/nirizan/metrics/statistical_gating.py",
+        "src/nirizan/metrics/stats.py"
+      ],
+      "external_deps": [
+        "numpy"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/metrics/test_lightweight_judge.py",
+      "language": "Python",
+      "loc": 45,
+      "blank": 11,
+      "comments": 1,
+      "size_bytes": 1781,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_lightweight_judge_safe",
+          "kind": "function",
+          "line": 10
+        },
+        {
+          "name": "test_lightweight_judge_toxic",
+          "kind": "function",
+          "line": 29
+        },
+        {
+          "name": "test_lightweight_judge_empty_text",
+          "kind": "function",
+          "line": 46
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/lightweight_judge.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/metrics/test_llm_judge.py",
+      "language": "Python",
+      "loc": 42,
+      "blank": 13,
+      "comments": 1,
+      "size_bytes": 1778,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "dummy_completion",
+          "kind": "function",
+          "line": 9
+        },
+        {
+          "name": "dummy_bad_completion",
+          "kind": "function",
+          "line": 13
+        },
+        {
+          "name": "test_llm_judge_evaluation",
+          "kind": "function",
+          "line": 17
+        },
+        {
+          "name": "test_llm_judge_parse_failure_logging",
+          "kind": "function",
+          "line": 39
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/llm_judge.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/metrics/test_rag_triad.py",
+      "language": "Python",
+      "loc": 92,
+      "blank": 22,
+      "comments": 2,
+      "size_bytes": 3712,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 7,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "dummy_scorer",
+          "kind": "function",
+          "line": 12
+        },
+        {
+          "name": "build_test_trace",
+          "kind": "function",
+          "line": 16
+        },
+        {
+          "name": "test_rag_triad_full_evaluation",
+          "kind": "function",
+          "line": 74
+        },
+        {
+          "name": "test_rag_triad_partial_missing_fields",
+          "kind": "function",
+          "line": 92
+        },
+        {
+          "name": "test_rag_triad_empty_trace",
+          "kind": "function",
+          "line": 107
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/rag_triad.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/metrics/test_statistical_gating.py",
+      "language": "Python",
+      "loc": 72,
+      "blank": 34,
+      "comments": 1,
+      "size_bytes": 3931,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_validate_scores",
+          "kind": "function",
+          "line": 19
+        },
+        {
+          "name": "test_mann_whitney_regression",
+          "kind": "function",
+          "line": 36
+        },
+        {
+          "name": "test_bootstrap_ci",
+          "kind": "function",
+          "line": 51
+        },
+        {
+          "name": "test_holm_bonferroni",
+          "kind": "function",
+          "line": 65
+        },
+        {
+          "name": "test_sample_size_and_calibration",
+          "kind": "function",
+          "line": 81
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/statistical_gating.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/metrics/test_stats.py",
+      "language": "Python",
+      "loc": 608,
+      "blank": 153,
+      "comments": 85,
+      "size_bytes": 36626,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 6,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "TestValidateScores",
+          "kind": "class",
+          "line": 32
+        },
+        {
+          "name": "TestValidateScoreMatrix",
+          "kind": "class",
+          "line": 64
+        },
+        {
+          "name": "TestCohensD",
+          "kind": "class",
+          "line": 115
+        },
+        {
+          "name": "TestMannWhitneyRegression",
+          "kind": "class",
+          "line": 170
+        },
+        {
+          "name": "TestComputeMannWhitneyU",
+          "kind": "class",
+          "line": 184
+        },
+        {
+          "name": "TestBootstrapDeltaCI",
+          "kind": "class",
+          "line": 208
+        },
+        {
+          "name": "TestCalculateBootstrapCI",
+          "kind": "class",
+          "line": 249
+        },
+        {
+          "name": "TestHolmBonferroni",
+          "kind": "class",
+          "line": 282
+        },
+        {
+          "name": "TestComputeHolmBonferroni",
+          "kind": "class",
+          "line": 317
+        },
+        {
+          "name": "TestCalculateSampleSize",
+          "kind": "class",
+          "line": 344
+        },
+        {
+          "name": "TestComputeCalibrationMetrics",
+          "kind": "class",
+          "line": 376
+        },
+        {
+          "name": "TestPermutationPValue",
+          "kind": "class",
+          "line": 395
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/stats.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/orchestrator/test_loop_sink.py",
+      "language": "Python",
+      "loc": 33,
+      "blank": 13,
+      "comments": 0,
+      "size_bytes": 1299,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "make_trace",
+          "kind": "function",
+          "line": 12
+        },
+        {
+          "name": "RecordingCollector",
+          "kind": "class",
+          "line": 22
+        },
+        {
+          "name": "test_enqueue_trace_closes_coroutine_when_loop_is_closed",
+          "kind": "function",
+          "line": 34
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/orchestrator/loop_sink.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/orchestrator/test_otel_boundary_isolation.py",
+      "language": "Python",
+      "loc": 335,
+      "blank": 85,
+      "comments": 14,
+      "size_bytes": 15377,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 14,
+      "summary": "L3 isolation layer: the orchestrator boundary is OpenTelemetry-blind.",
+      "symbols": [
+        {
+          "name": "RecordingRepository",
+          "kind": "class",
+          "line": 38
+        },
+        {
+          "name": "make_trace",
+          "kind": "function",
+          "line": 52
+        },
+        {
+          "name": "make_span",
+          "kind": "function",
+          "line": 61
+        },
+        {
+          "name": "test_collector_persists_a_trace_with_synthetic_parent_metadata",
+          "kind": "function",
+          "line": 80
+        },
+        {
+          "name": "test_collector_stop_flushes_every_enqueued_trace",
+          "kind": "function",
+          "line": 116
+        },
+        {
+          "name": "test_loop_sink_delivers_from_a_foreign_thread_into_the_loop",
+          "kind": "function",
+          "line": 131
+        },
+        {
+          "name": "test_the_boundary_object_is_a_core_trace_even_for_otel_shaped_data",
+          "kind": "function",
+          "line": 164
+        },
+        {
+          "name": "test_collector_round_trips_traces_of_any_span_count",
+          "kind": "function",
+          "line": 199
+        },
+        {
+          "name": "RaisingRepository",
+          "kind": "class",
+          "line": 219
+        },
+        {
+          "name": "sqlite_repository",
+          "kind": "function",
+          "line": 231
+        },
+        {
+          "name": "SignallingRepository",
+          "kind": "class",
+          "line": 237
+        },
+        {
+          "name": "test_the_full_loop_persists_an_otel_shaped_trace_as_canonical_utc",
+          "kind": "function",
+          "line": 249
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/orchestrator/collector.py",
+        "src/nirizan/orchestrator/loop_sink.py",
+        "src/nirizan/storage/trace_repository.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/regression/test_comparator.py",
+      "language": "Python",
+      "loc": 348,
+      "blank": 94,
+      "comments": 45,
+      "size_bytes": 17619,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 3,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "sample_ids",
+          "kind": "function",
+          "line": 18
+        },
+        {
+          "name": "test_severe_negative_effect_is_blocking",
+          "kind": "function",
+          "line": 27
+        },
+        {
+          "name": "test_moderate_negative_effect_is_warning",
+          "kind": "function",
+          "line": 37
+        },
+        {
+          "name": "test_non_significant_change_is_none",
+          "kind": "function",
+          "line": 47
+        },
+        {
+          "name": "test_effect_just_above_warning_threshold_is_none",
+          "kind": "function",
+          "line": 57
+        },
+        {
+          "name": "test_effect_at_exactly_blocking_threshold_is_blocking",
+          "kind": "function",
+          "line": 69
+        },
+        {
+          "name": "test_equal_warning_and_blocking_effect_raises",
+          "kind": "function",
+          "line": 80
+        },
+        {
+          "name": "test_multiple_metrics_receive_holm_correction",
+          "kind": "function",
+          "line": 108
+        },
+        {
+          "name": "test_holm_correction_demotes_metric_significant_only_before_correction",
+          "kind": "function",
+          "line": 153
+        },
+        {
+          "name": "test_compare_raises_on_missing_metric",
+          "kind": "function",
+          "line": 228
+        },
+        {
+          "name": "test_compare_with_no_metrics_returns_empty_list",
+          "kind": "function",
+          "line": 264
+        },
+        {
+          "name": "test_comparator_returns_nirizan_regression_verdict",
+          "kind": "function",
+          "line": 289
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/stats.py",
+        "src/nirizan/regression/__init__.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/thresholds.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 4,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/regression/test_multivariate.py",
+      "language": "Python",
+      "loc": 1124,
+      "blank": 213,
+      "comments": 82,
+      "size_bytes": 59570,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 40,
+      "summary": "Tests for :mod:`nirizan.regression.multivariate`.",
+      "symbols": [
+        {
+          "name": "TestMultivariateMode",
+          "kind": "class",
+          "line": 103
+        },
+        {
+          "name": "TestMultivariateMethod",
+          "kind": "class",
+          "line": 118
+        },
+        {
+          "name": "TestMultivariateConfig",
+          "kind": "class",
+          "line": 132
+        },
+        {
+          "name": "TestScoreMatrixFromMetricResults",
+          "kind": "class",
+          "line": 182
+        },
+        {
+          "name": "TestScoreMatrixDirectConstruction",
+          "kind": "class",
+          "line": 350
+        },
+        {
+          "name": "TestMultivariateVerdict",
+          "kind": "class",
+          "line": 405
+        },
+        {
+          "name": "TestClassifyStructureSeverity",
+          "kind": "class",
+          "line": 455
+        },
+        {
+          "name": "TestApplyMode",
+          "kind": "class",
+          "line": 544
+        },
+        {
+          "name": "TestDerivePermutationSeed",
+          "kind": "class",
+          "line": 592
+        },
+        {
+          "name": "TestMultivariateComparatorInit",
+          "kind": "class",
+          "line": 622
+        },
+        {
+          "name": "TestMultivariateComparatorCompare",
+          "kind": "class",
+          "line": 638
+        },
+        {
+          "name": "TestCompareDefenseInDepthRevalidation",
+          "kind": "class",
+          "line": 885
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/base.py",
+        "src/nirizan/metrics/stats.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/multivariate.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pydantic",
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/regression/test_thresholds.py",
+      "language": "Python",
+      "loc": 62,
+      "blank": 24,
+      "comments": 1,
+      "size_bytes": 2985,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_mann_whitney_detects_lower_candidate_distribution",
+          "kind": "function",
+          "line": 16
+        },
+        {
+          "name": "test_holm_bonferroni_controls_metric_family",
+          "kind": "function",
+          "line": 34
+        },
+        {
+          "name": "test_invalid_scores_are_rejected",
+          "kind": "function",
+          "line": 58
+        },
+        {
+          "name": "test_mann_whitney_empty_baseline_also_raises",
+          "kind": "function",
+          "line": 80
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/regression/thresholds.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 5,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/reporting/test_dashboard.py",
+      "language": "Python",
+      "loc": 259,
+      "blank": 66,
+      "comments": 33,
+      "size_bytes": 12870,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 3,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_assemble_dashboard_snapshot_minimal",
+          "kind": "function",
+          "line": 70
+        },
+        {
+          "name": "test_assemble_dashboard_snapshot_generated_at_is_utc_aware",
+          "kind": "function",
+          "line": 88
+        },
+        {
+          "name": "test_assemble_dashboard_snapshot_full",
+          "kind": "function",
+          "line": 104
+        },
+        {
+          "name": "test_assemble_dashboard_snapshot_latest_attribution_selection",
+          "kind": "function",
+          "line": 164
+        },
+        {
+          "name": "test_assemble_dashboard_snapshot_handles_mixed_anchor_sets_gracefully",
+          "kind": "function",
+          "line": 194
+        },
+        {
+          "name": "test_assemble_dashboard_snapshot_without_multivariate_gives_empty_list",
+          "kind": "function",
+          "line": 219
+        },
+        {
+          "name": "test_assemble_dashboard_snapshot_none_multivariate_gives_empty_list",
+          "kind": "function",
+          "line": 229
+        },
+        {
+          "name": "test_assemble_dashboard_snapshot_carries_multivariate_verdicts",
+          "kind": "function",
+          "line": 240
+        },
+        {
+          "name": "test_multivariate_verdicts_do_not_affect_health_score",
+          "kind": "function",
+          "line": 269
+        },
+        {
+          "name": "test_multivariate_verdicts_inconclusive_flag_survives",
+          "kind": "function",
+          "line": 296
+        },
+        {
+          "name": "test_dashboard_snapshot_serializes_multivariate_verdicts",
+          "kind": "function",
+          "line": 322
+        },
+        {
+          "name": "test_dashboard_snapshot_serializes_empty_multivariate_list",
+          "kind": "function",
+          "line": 348
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/gate/verdict.py",
+        "src/nirizan/regression/comparator.py",
+        "src/nirizan/regression/multivariate.py",
+        "src/nirizan/reporting/dashboard.py",
+        "src/nirizan/reporting/judge_reliability.py",
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/reporting/test_health_score.py",
+      "language": "Python",
+      "loc": 37,
+      "blank": 9,
+      "comments": 4,
+      "size_bytes": 1446,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_health_score_no_drift",
+          "kind": "function",
+          "line": 7
+        },
+        {
+          "name": "test_health_score_judge_drift_penalty",
+          "kind": "function",
+          "line": 17
+        },
+        {
+          "name": "test_health_score_system_drift_penalty",
+          "kind": "function",
+          "line": 27
+        },
+        {
+          "name": "test_health_score_bounds_and_rounding",
+          "kind": "function",
+          "line": 37
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/reporting/health_score.py",
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/reporting/test_judge_reliability.py",
+      "language": "Python",
+      "loc": 132,
+      "blank": 34,
+      "comments": 6,
+      "size_bytes": 6055,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 4,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_compute_judge_reliability_empty_raises",
+          "kind": "function",
+          "line": 36
+        },
+        {
+          "name": "test_compute_judge_reliability_mixed_anchor_sets_raises",
+          "kind": "function",
+          "line": 41
+        },
+        {
+          "name": "test_compute_judge_reliability_stable_status",
+          "kind": "function",
+          "line": 48
+        },
+        {
+          "name": "test_compute_judge_reliability_unstable_status",
+          "kind": "function",
+          "line": 81
+        },
+        {
+          "name": "test_compute_judge_reliability_custom_warning_threshold",
+          "kind": "function",
+          "line": 103
+        },
+        {
+          "name": "test_compute_judge_reliability_single_verdict_std_zero",
+          "kind": "function",
+          "line": 124
+        },
+        {
+          "name": "test_compute_judge_reliability_calibration_mae",
+          "kind": "function",
+          "line": 134
+        },
+        {
+          "name": "test_judge_score_delta_series_sorting",
+          "kind": "function",
+          "line": 146
+        },
+        {
+          "name": "test_system_score_delta_series_sorting",
+          "kind": "function",
+          "line": 162
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/reporting/judge_reliability.py",
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/js/check-workflow-pins.cjs",
+      "language": "JavaScript",
+      "loc": 67,
+      "blank": 17,
+      "comments": 27,
+      "size_bytes": 5495,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 35,
+      "summary": "",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [
+        "js-yaml"
+      ],
+      "churn": 4,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/js/validate-findings-schema.cjs",
+      "language": "JavaScript",
+      "loc": 51,
+      "blank": 2,
+      "comments": 4,
+      "size_bytes": 3667,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 40,
+      "summary": "",
+      "symbols": [],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/test_ast_security_gate.py",
+      "language": "Python",
+      "loc": 15,
+      "blank": 4,
+      "comments": 6,
+      "size_bytes": 1219,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "Ensure the existing AST gate resolves imported dangerous call aliases.",
+      "symbols": [
+        {
+          "name": "test_scanner_flags_from_import_os_system",
+          "kind": "function",
+          "line": 11
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/test_boundary_isolation.py",
+      "language": "Python",
+      "loc": 52,
+      "blank": 13,
+      "comments": 28,
+      "size_bytes": 4165,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 2,
+      "summary": "Regression coverage for trace identity and producer ownership boundaries.",
+      "symbols": [
+        {
+          "name": "test_otel_span_id_collision_across_traces_is_rejected_atomically",
+          "kind": "function",
+          "line": 28
+        },
+        {
+          "name": "test_otel_service_name_is_not_trusted_as_the_sole_application_identity",
+          "kind": "function",
+          "line": 42
+        },
+        {
+          "name": "test_trace_upsert_rejects_application_name_takeover",
+          "kind": "function",
+          "line": 69
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/otel/_id_mapping.py",
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/storage/trace_repository.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/test_judge_integrity.py",
+      "language": "Python",
+      "loc": 36,
+      "blank": 10,
+      "comments": 27,
+      "size_bytes": 3678,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 2,
+      "summary": "LLM judge output validation regression coverage.",
+      "symbols": [
+        {
+          "name": "test_judge_rejects_nonfinite_or_out_of_range_scores",
+          "kind": "function",
+          "line": 12
+        },
+        {
+          "name": "test_evaluate_constructs_and_validates_response_model",
+          "kind": "function",
+          "line": 50
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/llm_judge.py"
+      ],
+      "external_deps": [
+        "pydantic",
+        "pytest"
+      ],
+      "churn": 6,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/test_logging_hygiene.py",
+      "language": "Python",
+      "loc": 45,
+      "blank": 13,
+      "comments": 20,
+      "size_bytes": 3575,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 1,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_formatted_logs_escape_injected_crlf",
+          "kind": "function",
+          "line": 6
+        },
+        {
+          "name": "test_formatted_logs_escape_standalone_lf_without_cr",
+          "kind": "function",
+          "line": 30
+        },
+        {
+          "name": "test_exception_logs_escape_injected_crlf_in_exception_message",
+          "kind": "function",
+          "line": 46
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/_logging.py"
+      ],
+      "external_deps": [],
+      "churn": 5,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/test_resource_bounds.py",
+      "language": "Python",
+      "loc": 25,
+      "blank": 9,
+      "comments": 4,
+      "size_bytes": 1387,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 1,
+      "summary": "Resource exhaustion regression tests.",
+      "symbols": [
+        {
+          "name": "test_native_tracer_retains_only_bounded_span_history",
+          "kind": "function",
+          "line": 15
+        },
+        {
+          "name": "test_trace_collector_queue_has_a_finite_capacity",
+          "kind": "function",
+          "line": 25
+        },
+        {
+          "name": "test_cohens_d_rejects_single_observation_samples",
+          "kind": "function",
+          "line": 35
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/instrumentation/tracer.py",
+        "src/nirizan/metrics/stats.py",
+        "src/nirizan/orchestrator/collector.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/security/test_supply_chain_static.py",
+      "language": "Python",
+      "loc": 57,
+      "blank": 13,
+      "comments": 8,
+      "size_bytes": 3501,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 20,
+      "summary": "Static checks over GitHub Actions workflow source.",
+      "symbols": [
+        {
+          "name": "test_workflow_action_refs_are_full_sha_pinned",
+          "kind": "function",
+          "line": 21
+        },
+        {
+          "name": "test_privileged_workflows_do_not_install_unpinned_packages_before_publish",
+          "kind": "function",
+          "line": 31
+        },
+        {
+          "name": "test_write_permission_checkout_disables_persisted_credentials",
+          "kind": "function",
+          "line": 54
+        },
+        {
+          "name": "test_workflow_run_branch_filter_review_notice",
+          "kind": "function",
+          "line": 69
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [],
+      "churn": 5,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/storage/test_baselines.py",
+      "language": "Python",
+      "loc": 77,
+      "blank": 18,
+      "comments": 2,
+      "size_bytes": 2941,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "baseline_repo",
+          "kind": "function",
+          "line": 13
+        },
+        {
+          "name": "test_save_and_get_baseline",
+          "kind": "function",
+          "line": 21
+        },
+        {
+          "name": "test_get_nonexistent_baseline_returns_none",
+          "kind": "function",
+          "line": 47
+        },
+        {
+          "name": "test_list_baselines_filtering_and_ordering",
+          "kind": "function",
+          "line": 55
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/storage/baselines.py",
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/storage/test_experiment_store.py",
+      "language": "Python",
+      "loc": 139,
+      "blank": 22,
+      "comments": 1,
+      "size_bytes": 5041,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "experiment_store",
+          "kind": "function",
+          "line": 14
+        },
+        {
+          "name": "test_record_and_get_run",
+          "kind": "function",
+          "line": 22
+        },
+        {
+          "name": "test_get_nonexistent_run_returns_none",
+          "kind": "function",
+          "line": 64
+        },
+        {
+          "name": "test_diff_runs",
+          "kind": "function",
+          "line": 70
+        },
+        {
+          "name": "test_diff_missing_run_raises_value_error",
+          "kind": "function",
+          "line": 147
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/metrics/base.py",
+        "src/nirizan/storage/experiment_store.py",
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 2,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/storage/test_models.py",
+      "language": "Python",
+      "loc": 217,
+      "blank": 51,
+      "comments": 11,
+      "size_bytes": 9037,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 4,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_span_record_round_trip",
+          "kind": "function",
+          "line": 25
+        },
+        {
+          "name": "test_trace_record_round_trip",
+          "kind": "function",
+          "line": 55
+        },
+        {
+          "name": "test_run_validation",
+          "kind": "function",
+          "line": 79
+        },
+        {
+          "name": "test_baseline_validation",
+          "kind": "function",
+          "line": 120
+        },
+        {
+          "name": "test_utc_isoformat_normalizes_offsets_to_utc",
+          "kind": "function",
+          "line": 157
+        },
+        {
+          "name": "test_utc_isoformat_rejects_naive_datetime",
+          "kind": "function",
+          "line": 165
+        },
+        {
+          "name": "test_parse_utc_datetime_normalizes_offset_to_utc",
+          "kind": "function",
+          "line": 170
+        },
+        {
+          "name": "test_parse_utc_datetime_accepts_z_suffix",
+          "kind": "function",
+          "line": 177
+        },
+        {
+          "name": "test_parse_utc_datetime_reads_naive_as_utc",
+          "kind": "function",
+          "line": 183
+        },
+        {
+          "name": "test_parse_utc_datetime_warns_once_per_process",
+          "kind": "function",
+          "line": 200
+        },
+        {
+          "name": "test_parse_utc_datetime_malformed_raises_clear_value_error",
+          "kind": "function",
+          "line": 218
+        },
+        {
+          "name": "fresh_legacy_latch",
+          "kind": "function",
+          "line": 224
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/metrics/base.py",
+        "src/nirizan/storage/models.py"
+      ],
+      "external_deps": [
+        "pydantic",
+        "pytest"
+      ],
+      "churn": 8,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/storage/test_otel_storage_boundary_isolation.py",
+      "language": "Python",
+      "loc": 111,
+      "blank": 24,
+      "comments": 1,
+      "size_bytes": 4349,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 3,
+      "summary": "L4 isolation layer: storage persists OTel-shaped traces without OpenTelemetry.",
+      "symbols": [
+        {
+          "name": "repository",
+          "kind": "function",
+          "line": 33
+        },
+        {
+          "name": "make_span",
+          "kind": "function",
+          "line": 39
+        },
+        {
+          "name": "otel_shaped_trace",
+          "kind": "function",
+          "line": 58
+        },
+        {
+          "name": "test_otel_shaped_trace_round_trips_through_storage",
+          "kind": "function",
+          "line": 96
+        },
+        {
+          "name": "test_synthetic_parent_traces_are_listed_like_any_other",
+          "kind": "function",
+          "line": 112
+        },
+        {
+          "name": "test_re_saving_an_ingested_trace_replaces_its_spans",
+          "kind": "function",
+          "line": 123
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/storage/trace_repository.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/storage/test_trace_repository.py",
+      "language": "Python",
+      "loc": 396,
+      "blank": 92,
+      "comments": 12,
+      "size_bytes": 17543,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 28,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "repository",
+          "kind": "function",
+          "line": 15
+        },
+        {
+          "name": "make_span",
+          "kind": "function",
+          "line": 21
+        },
+        {
+          "name": "make_trace",
+          "kind": "function",
+          "line": 48
+        },
+        {
+          "name": "make_trace_with_span_count",
+          "kind": "function",
+          "line": 57
+        },
+        {
+          "name": "test_save_many_stale_spans_under_low_variable_limit",
+          "kind": "function",
+          "line": 71
+        },
+        {
+          "name": "test_stale_delete_batch_boundaries",
+          "kind": "function",
+          "line": 105
+        },
+        {
+          "name": "test_replace_all_spans_with_new_ids",
+          "kind": "function",
+          "line": 127
+        },
+        {
+          "name": "test_save_with_no_spans_uses_single_direct_delete",
+          "kind": "function",
+          "line": 144
+        },
+        {
+          "name": "test_stale_delete_does_not_touch_other_traces",
+          "kind": "function",
+          "line": 175
+        },
+        {
+          "name": "test_cross_trace_span_collision_rolls_back_partial_save",
+          "kind": "function",
+          "line": 200
+        },
+        {
+          "name": "test_resave_same_trace_is_idempotent",
+          "kind": "function",
+          "line": 240
+        },
+        {
+          "name": "test_save_replaces_mutable_fields_and_removes_stale_spans",
+          "kind": "function",
+          "line": 256
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/storage/trace_repository.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 8,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/storage/test_trace_repository_timestamps.py",
+      "language": "Python",
+      "loc": 763,
+      "blank": 157,
+      "comments": 60,
+      "size_bytes": 36470,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 36,
+      "summary": "Timestamp policy tests for SQLiteTraceRepository.",
+      "symbols": [
+        {
+          "name": "repository",
+          "kind": "function",
+          "line": 31
+        },
+        {
+          "name": "make_span",
+          "kind": "function",
+          "line": 37
+        },
+        {
+          "name": "insert_trace_row",
+          "kind": "function",
+          "line": 58
+        },
+        {
+          "name": "insert_span_row",
+          "kind": "function",
+          "line": 70
+        },
+        {
+          "name": "model_warning_records",
+          "kind": "function",
+          "line": 100
+        },
+        {
+          "name": "raw_created_at",
+          "kind": "function",
+          "line": 108
+        },
+        {
+          "name": "test_get_reads_legacy_naive_row_as_utc_with_single_warning",
+          "kind": "function",
+          "line": 121
+        },
+        {
+          "name": "test_list_reads_legacy_naive_row_as_utc",
+          "kind": "function",
+          "line": 161
+        },
+        {
+          "name": "test_get_with_validate_false_keeps_legacy_naive_read_working",
+          "kind": "function",
+          "line": 178
+        },
+        {
+          "name": "test_legacy_naive_span_ordering_matches_instant_order",
+          "kind": "function",
+          "line": 193
+        },
+        {
+          "name": "test_get_reads_stored_z_suffix_timestamps",
+          "kind": "function",
+          "line": 232
+        },
+        {
+          "name": "test_purge_accepts_cutoff_with_trailing_z",
+          "kind": "function",
+          "line": 256
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/instrumentation/spans.py",
+        "src/nirizan/storage/models.py",
+        "src/nirizan/storage/trace_repository.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 8,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/test_documentation.py",
+      "language": "Python",
+      "loc": 109,
+      "blank": 30,
+      "comments": 4,
+      "size_bytes": 6320,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 14,
+      "summary": "Regression checks for release and bootstrap-shim documentation.",
+      "symbols": [
+        {
+          "name": "public_names",
+          "kind": "function",
+          "line": 24
+        },
+        {
+          "name": "test_current_release_version_is_consistent_in_release_docs",
+          "kind": "function",
+          "line": 44
+        },
+        {
+          "name": "test_bootstrap_documentation_distinguishes_canonical_api_and_gate_shim",
+          "kind": "function",
+          "line": 54
+        },
+        {
+          "name": "test_otel_bridge_public_names_are_documented_in_contract_docs",
+          "kind": "function",
+          "line": 65
+        },
+        {
+          "name": "test_the_doc_guard_covers_every_otel_bridge_module",
+          "kind": "function",
+          "line": 88
+        },
+        {
+          "name": "test_contracts_document_the_zero_five_zero_breaking_change",
+          "kind": "function",
+          "line": 115
+        },
+        {
+          "name": "test_changelog_marks_the_zero_five_zero_breaking_entries",
+          "kind": "function",
+          "line": 134
+        }
+      ],
+      "internal_deps": [],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 9,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/test_otel_isolation.py",
+      "language": "Python",
+      "loc": 310,
+      "blank": 108,
+      "comments": 26,
+      "size_bytes": 16039,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 37,
+      "summary": "Guarantees for people who use NiriZan without OpenTelemetry.",
+      "symbols": [
+        {
+          "name": "without_opentelemetry",
+          "kind": "function",
+          "line": 197
+        },
+        {
+          "name": "test_every_core_module_imports_without_opentelemetry",
+          "kind": "function",
+          "line": 207
+        },
+        {
+          "name": "test_importing_the_core_does_not_load_opentelemetry",
+          "kind": "function",
+          "line": 215
+        },
+        {
+          "name": "test_tracing_still_works_without_opentelemetry",
+          "kind": "function",
+          "line": 221
+        },
+        {
+          "name": "test_the_full_core_pipeline_runs_without_opentelemetry",
+          "kind": "function",
+          "line": 227
+        },
+        {
+          "name": "test_the_dependency_free_part_of_the_adapter_package_works_without_opentelemetry",
+          "kind": "function",
+          "line": 246
+        },
+        {
+          "name": "test_the_opentelemetry_backed_modules_fail_with_a_plain_import_error_naming_it",
+          "kind": "function",
+          "line": 252
+        },
+        {
+          "name": "test_the_static_scan_covers_the_whole_core_package",
+          "kind": "function",
+          "line": 284
+        },
+        {
+          "name": "test_nothing_outside_the_adapter_imports_the_adapter",
+          "kind": "function",
+          "line": 292
+        },
+        {
+          "name": "test_nothing_outside_the_adapter_imports_opentelemetry",
+          "kind": "function",
+          "line": 303
+        },
+        {
+          "name": "project",
+          "kind": "function",
+          "line": 320
+        },
+        {
+          "name": "test_opentelemetry_is_not_a_core_dependency",
+          "kind": "function",
+          "line": 336
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/__init__.py",
+        "src/nirizan/instrumentation/otel/__init__.py"
+      ],
+      "external_deps": [
+        "pytest"
+      ],
+      "churn": 3,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/test_security.py",
+      "language": "Python",
+      "loc": 74,
+      "blank": 20,
+      "comments": 6,
+      "size_bytes": 3717,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 23,
+      "summary": "Security regression tests for nirizan.",
+      "symbols": [
+        {
+          "name": "test_no_dangerous_calls",
+          "kind": "function",
+          "line": 51
+        },
+        {
+          "name": "test_no_obfuscated_payloads",
+          "kind": "function",
+          "line": 64
+        },
+        {
+          "name": "test_no_network_calls",
+          "kind": "function",
+          "line": 83
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/__init__.py"
+      ],
+      "external_deps": [],
+      "churn": 4,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/trust/test_anchor_set.py",
+      "language": "Python",
+      "loc": 49,
+      "blank": 11,
+      "comments": 4,
+      "size_bytes": 1789,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 0,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "test_anchor_item_valid",
+          "kind": "function",
+          "line": 9
+        },
+        {
+          "name": "test_anchor_item_label_bounds",
+          "kind": "function",
+          "line": 20
+        },
+        {
+          "name": "test_anchor_set_creation_and_min_length",
+          "kind": "function",
+          "line": 40
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/trust/anchor_set.py"
+      ],
+      "external_deps": [
+        "pydantic",
+        "pytest"
+      ],
+      "churn": 1,
+      "fan_in": 0,
+      "component": ""
+    },
+    {
+      "path": "tests/trust/test_attribution.py",
+      "language": "Python",
+      "loc": 775,
+      "blank": 151,
+      "comments": 40,
+      "size_bytes": 27737,
+      "is_test": true,
+      "is_entrypoint": false,
+      "entry_reason": "",
+      "complexity": 9,
+      "summary": "",
+      "symbols": [
+        {
+          "name": "engine",
+          "kind": "function",
+          "line": 18
+        },
+        {
+          "name": "stable_scores",
+          "kind": "function",
+          "line": 29
+        },
+        {
+          "name": "test_attribution_no_drift",
+          "kind": "function",
+          "line": 49
+        },
+        {
+          "name": "test_attribution_system_drift",
+          "kind": "function",
+          "line": 71
+        },
+        {
+          "name": "test_attribution_judge_drift",
+          "kind": "function",
+          "line": 110
+        },
+        {
+          "name": "test_attribution_joint_drift",
+          "kind": "function",
+          "line": 161
+        },
+        {
+          "name": "test_judge_delta_direction",
+          "kind": "function",
+          "line": 232
+        },
+        {
+          "name": "test_invalid_alpha_raises",
+          "kind": "function",
+          "line": 265
+        },
+        {
+          "name": "test_invalid_confidence_level_raises",
+          "kind": "function",
+          "line": 277
+        },
+        {
+          "name": "test_invalid_n_bootstrap_raises",
+          "kind": "function",
+          "line": 286
+        },
+        {
+          "name": "test_negative_seed_raises",
+          "kind": "function",
+          "line": 295
+        },
+        {
+          "name": "test_none_seed_is_valid",
+          "kind": "function",
+          "line": 303
+        }
+      ],
+      "internal_deps": [
+        "src/nirizan/trust/attribution.py"
+      ],
+      "external_deps": [
+        "numpy",
+        "pytest"
+      ],
+      "churn": 4,
+      "fan_in": 0,
+      "component": ""
+    }
+  ]
+}
