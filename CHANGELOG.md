@@ -12,6 +12,8 @@ considered stable.
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-21
+
 ### Added
 
 - **Standalone security regression suite** under `tests/security/`, kept separate from the regular test run. Each tracked weakness is pinned by a test marked `xfail(strict=True)` and linked to a finding ID (`NZ-SEC-00x`). When a fix lands, the test turns into an XPASS and fails the run, which forces the finding to be reviewed and its exception removed. The suite covers:
@@ -32,6 +34,10 @@ considered stable.
 
 - `.github/workflows/ci.yml` and `.github/workflows/nirizan_gate.yml` now run pytest with `--ignore=tests/security`, so the security suite only runs when dispatched or launched locally.
 - `.gitignore` now ignores `node_modules/`.
+
+### Fixed
+
+- Fixed the strict `mypy` `no-any-return` error in `_pearson_from_ranks` (`src/nirizan/metrics/stats.py`) by explicitly typing the symmetrized rank-correlation array; runtime behavior is unchanged.
 
 ### Security
 
@@ -312,7 +318,8 @@ published on 2026-08-23.
 - Security-focused CI/CD and supply-chain controls; PyPI publishing via
   GitHub Actions Trusted Publishing.
 
-[Unreleased]: https://github.com/Red1-Rahman/NiriZan/compare/v0.5.4...HEAD
+[Unreleased]: https://github.com/Red1-Rahman/NiriZan/compare/v0.5.5...HEAD
+[0.5.5]: https://github.com/Red1-Rahman/NiriZan/releases/tag/v0.5.5
 [0.5.4]: https://github.com/Red1-Rahman/NiriZan/releases/tag/v0.5.4
 [0.5.3]: https://github.com/Red1-Rahman/NiriZan/releases/tag/v0.5.3
 [0.5.2]: https://github.com/Red1-Rahman/NiriZan/releases/tag/v0.5.2

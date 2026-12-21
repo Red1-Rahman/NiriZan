@@ -2,7 +2,7 @@
 
 ## Project Status
 
-NiriZan is an independent open-source project. The latest released version is `0.5.4`, (see `CHANGELOG.md`). The package is publicly available on PyPI and can be installed with:
+NiriZan is an independent open-source project. The latest released version is `0.5.5`, (see `CHANGELOG.md`). The package is publicly available on PyPI and can be installed with:
 
 ```bash
 pip install nirizan
@@ -18,14 +18,14 @@ This policy describes the current security posture and reporting process. It wil
 
 NiriZan currently has a single branch, `main`. There are no separate long-term maintenance or long-term-support branches.
 
-The latest released version is `0.5.4` (released 2026-10-18). The `CHANGELOG.md` is the authoritative record of NiriZan's released versions and changes.
+The latest released version is `0.5.5` (released 2026-12-21). The `CHANGELOG.md` is the authoritative record of NiriZan's released versions and changes.
 
-`main` may contain changes that have not yet been released. Security fixes are developed on `main` and incorporated into subsequent releases as appropriate. For example, the log injection fix (NZ-SEC-008) is on `main` and is not part of `0.5.4`.
+`main` may contain changes that have not yet been released. Security fixes are developed on `main` and incorporated into subsequent releases as appropriate. The log injection fix (NZ-SEC-008) shipped in `0.5.5`.
 
 | Version / Branch                      | Supported                         |
 | ------------------------------------- | --------------------------------- |
 | `main` (including unreleased changes) | Yes, best effort                  |
-| `0.5.4` (latest released version)     | Yes, best effort                  |
+| `0.5.5` (latest released version)     | Yes, best effort                  |
 | Older releases                        | No, upgrade to the latest release |
 
 Because NiriZan is pre-1.0, there is currently no formal long-term-support policy.
@@ -163,7 +163,7 @@ Weaknesses identified through internal review are tracked in `tests/security/js/
 | NZ-SEC-005 | `cohens_d` returns NaN for singleton samples | Low | Tracked, unresolved |
 | NZ-SEC-006 | LLM judge silently clamps invalid scores | Medium | Tracked, unresolved |
 | NZ-SEC-007 | Collector queue is unbounded | Medium | Tracked, unresolved |
-| NZ-SEC-008 | CRLF log injection | Low | Fixed on `main`, not yet released |
+| NZ-SEC-008 | CRLF log injection | Low | Fixed in `0.5.5` |
 
 Several of these assume untrusted or semi-trusted producers, a long-lived process, or sustained load, and some may be constrained by deployment-level controls. Operators who ingest traces from sources they do not fully control should account for them. Tracked findings do not replace private reporting: if you find a new issue, or a way to exploit a tracked one beyond what is described, please report it as described above.
 

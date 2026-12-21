@@ -38,5 +38,5 @@ keywords:
   - "drift detection"
   - "statistical gating"
   - "OpenTelemetry"
-version: "0.5.4"
-date-released: "2026-10-18"
+version: "0.5.5"
+date-released: "2026-12-21"
