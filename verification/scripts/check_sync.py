@@ -15,7 +15,8 @@ Works from any directory inside the repository: the default coverage file and ev
 it are resolved against the repository root, not the current directory.
 
 Only run --mark-synced AFTER confirming the model/proof still describes the covered code at
-HEAD. It refuses if covered files or the proof artifact have uncommitted changes.
+HEAD. It refuses if covered files or the proof artifact are missing from HEAD or have
+uncommitted changes, and fails closed if Git status itself fails.
 
 Security notes (see SECURITY.md): the only external program run is `git`, located with
 shutil.which, called with an argument list (never a shell), a timeout, literal pathspecs and
@@ -44,11 +45,15 @@ ID_RE = re.compile(r"[A-Za-z0-9_.\-]+")
 REQUIRED = ("id", "property", "tool", "artifact", "covers", "synced_commit")
 OPTIONAL = ("notes",)
 GIT_TIMEOUT_SECONDS = 60
-ALLOWED_GIT_SUBCOMMANDS = frozenset({"rev-parse", "cat-file", "diff", "status"})  # all read-only
+ALLOWED_GIT_SUBCOMMANDS = frozenset({"rev-parse", "cat-file", "diff", "status", "ls-tree"})  # all read-only
 
 
 class UsageError(Exception):
     """Bad input or environment. Reported as exit code 2."""
+
+
+class GitError(Exception):
+    """A git query failed; its output must not be interpreted as a clean result."""
 
 
 def _subcommand(args: tuple[str, ...]) -> str:
@@ -158,9 +163,19 @@ def commit_exists(root: Path, commit: str) -> bool:
     return git(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode == 0
 
 
+def tracked_in_head(root: Path, paths: list[str]) -> set[str]:
+    """Paths that exist in the HEAD tree (ignored/untracked files are excluded)."""
+    r = git(root, "ls-tree", "-r", "--name-only", "-z", "HEAD", "--", *paths)
+    if r.returncode != 0:
+        raise GitError(f"git ls-tree failed: {r.stderr.strip() or r.returncode}")
+    return {p for p in r.stdout.split("\0") if p}
+
+
 def dirty_paths(root: Path, paths: list[str]) -> list[str]:
     """Paths with staged, unstaged or untracked changes. Renames report both names."""
     r = git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--", *paths)
+    if r.returncode != 0:
+        raise GitError(f"git status failed: {r.stderr.strip() or r.returncode}")
     records = r.stdout.split("\0")
     out: list[str] = []
     i = 0
@@ -186,7 +201,10 @@ def changed_since(root: Path, commit: str, paths: list[str]) -> tuple[list[str],
     if d.returncode != 0:
         return [], f"git diff failed: {d.stderr.strip()}"
     files = {x for x in d.stdout.split("\0") if x}
-    files.update(dirty_paths(root, paths))
+    try:
+        files.update(dirty_paths(root, paths))
+    except GitError as e:
+        return [], str(e)
     return sorted(files), None
 
 
@@ -195,9 +213,11 @@ def changed_since(root: Path, commit: str, paths: list[str]) -> tuple[list[str],
 # --------------------------------------------------------------------------------------
 
 def mark_synced(root: Path, path: Path, data: dict, ids: list[str]) -> int:
-    head = git(root, "rev-parse", "HEAD").stdout.strip()
-    if not head:
-        print("error: repository has no commits yet", file=sys.stderr)
+    head_result = git(root, "rev-parse", "HEAD")
+    head = head_result.stdout.strip()
+    if head_result.returncode != 0 or not head:
+        detail = head_result.stderr.strip() or "repository has no commits yet"
+        print(f"error: cannot resolve HEAD: {detail}", file=sys.stderr)
         return 2
     by_id = {e.get("id"): e for e in data["entries"] if isinstance(e, dict)}
     for eid in ids:
@@ -214,7 +234,20 @@ def mark_synced(root: Path, path: Path, data: dict, ids: list[str]) -> int:
         if absent:
             print(f"refused: '{eid}' references missing path(s): {absent}", file=sys.stderr)
             return 1
-        dirty = dirty_paths(root, targets)
+        try:
+            in_head = tracked_in_head(root, targets)
+        except GitError as e:
+            print(f"refused: cannot verify committed targets for '{eid}': {e}", file=sys.stderr)
+            return 1
+        uncommitted = [t for t in targets if t not in in_head]
+        if uncommitted:
+            print(f"refused: '{eid}' has path(s) not present in HEAD: {uncommitted}", file=sys.stderr)
+            return 1
+        try:
+            dirty = dirty_paths(root, targets)
+        except GitError as e:
+            print(f"refused: cannot verify worktree status for '{eid}': {e}", file=sys.stderr)
+            return 1
         if dirty:
             print(f"refused: '{eid}' has uncommitted changes in covered files or the proof; commit first:\n  "
                   + "\n  ".join(dirty), file=sys.stderr)
@@ -276,7 +309,11 @@ def check(root: Path, data: dict, warn_only: bool, strict_artifacts: bool) -> in
             problems += 1
             continue
 
-        art_files, _ = changed_since(root, commit, [entry["artifact"]])
+        art_files, art_err = changed_since(root, commit, [entry["artifact"]])
+        if art_err:
+            print(f"PROBLEM {eid}: {art_err}")
+            problems += 1
+            continue
         if art_files:
             tag = "STALE  " if strict_artifacts else "REVIEW "
             print(f"{tag} {eid}: proof artifact changed since {commit[:12]} "

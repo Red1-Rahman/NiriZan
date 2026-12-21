@@ -285,11 +285,7 @@ def scan_file(path: Path) -> list[Finding]:
     ext = path.suffix.lower()
     if ext not in RULES:
         return []
-    try:
-        text = path.read_text(encoding="utf-8", errors="replace")
-    except OSError as e:
-        print(f"warning: cannot read {path}: {e}", file=sys.stderr)
-        return []
+    text = path.read_text(encoding="utf-8", errors="replace")
     findings, problems = scan_text(ext, text)
     for n, msg in problems:
         findings.append((n, "parse-error", msg, text.splitlines()[n - 1].strip() if n <= len(text.splitlines()) else ""))
@@ -311,7 +307,13 @@ def iter_files(roots: list[str], exts) -> list[Path]:
             candidates = [p]
         else:
             candidates = []
-            for dirpath, dirnames, filenames in os.walk(p, followlinks=False):
+
+            def _raise_walk_error(err: OSError) -> None:
+                raise err
+
+            for dirpath, dirnames, filenames in os.walk(
+                p, followlinks=False, onerror=_raise_walk_error
+            ):
                 keep = []
                 for d in sorted(dirnames):
                     full = Path(dirpath) / d
@@ -342,43 +344,84 @@ def iter_files(roots: list[str], exts) -> list[Path]:
 
 _DECL = re.compile(
     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*(?P<mods>(?:(?:private|protected|noncomputable|nonrec|unsafe|partial)[ \t]+)*)"
-    r"(?:theorem|lemma)[ \t]+(?P<name>[^\s:({\[\u00ab]+)",
+    r"(?:theorem|lemma)[ \t\r\n]+"
+    r"(?P<name>(?:_root_\.)?«[^»\n]*»|(?:_root_\.)?[^\s:({\[]+)",
+    re.MULTILINE,
+)
+_DECL_KEYWORD = re.compile(
+    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*"
+    r"(?:[A-Za-z_][A-Za-z0-9_]*[ \t]+)*(?:theorem|lemma)(?=[ \t\r\n])",
     re.MULTILINE,
 )
 _NS_OPEN = re.compile(r"^[ \t]*namespace[ \t]+([^\s]+)[ \t]*$")
 _SECTION_OPEN = re.compile(r"^[ \t]*section(?:[ \t]+[^\s]+)?[ \t]*$")
 _END = re.compile(r"^[ \t]*end(?:[ \t]+[^\s]+)?[ \t]*$")
+_PLAIN_IDENT = re.compile(r"[^\W\d][\w'!?]*")
+
+
+def _canonical_lean_name(name: str) -> str:
+    """Match the name Lean prints in `#print axioms` output.
+
+    Strips a universe suffix (`foo.{u}` -> `foo`) and guillemets around a plain
+    identifier (`«extra»` -> `extra`), since Lean prints those without quotes.
+    """
+    if name.startswith("«") and name.endswith("»"):
+        inner = name[1:-1]
+        return inner if _PLAIN_IDENT.fullmatch(inner) else name
+    return name.rstrip(".")
 
 
 def public_theorems(text: str) -> list[str]:
     """Fully qualified names of public theorems/lemmas in a Lean file.
 
     Tracks `namespace`/`section`/`end`. Private declarations are skipped because they cannot
-    be named from another module. Names written with guillemets are skipped.
+    be named from another module. Quoted (`«...»`) names and names on the line after the
+    keyword are included; universe suffixes are stripped and plain quoted identifiers are
+    canonicalized so `#print axioms` receives the names Lean reports.
     """
     code, _ = blank_non_code(text, LEXERS[".lean"])
     names: list[str] = []
     stack: list[str | None] = []  # namespace name, or None for a section
-    for line in code.splitlines():
-        m = _NS_OPEN.match(line)
+    matched_spans: list[tuple[int, int]] = []
+    offset = 0
+    for line in code.splitlines(keepends=True):
+        stripped = line.rstrip("\r\n")
+        m = _NS_OPEN.match(stripped)
         if m:
             stack.append(m.group(1))
+            offset += len(line)
             continue
-        if _SECTION_OPEN.match(line):
+        if _SECTION_OPEN.match(stripped):
             stack.append(None)
+            offset += len(line)
             continue
-        if _END.match(line):
+        if _END.match(stripped):
             if stack:
                 stack.pop()
+            offset += len(line)
             continue
-        d = _DECL.match(line)
-        if d and "private" not in d.group("mods").split():
-            name = d.group("name")
-            if name.startswith("_root_."):
-                names.append(name[len("_root_."):])
-            else:
-                prefix = ".".join(s for s in stack if s)
-                names.append(f"{prefix}.{name}" if prefix else name)
+        d = _DECL.match(code, offset)
+        if d:
+            matched_spans.append((d.start(), d.end()))
+            if "private" not in d.group("mods").split():
+                raw_name = d.group("name")
+                rooted = raw_name.startswith("_root_.")
+                if rooted:
+                    raw_name = raw_name[len("_root_."):]
+                name = _canonical_lean_name(raw_name)
+                if rooted:
+                    names.append(name)
+                else:
+                    prefix = ".".join(s for s in stack if s)
+                    names.append(f"{prefix}.{name}" if prefix else name)
+        offset += len(line)
+    for kw in _DECL_KEYWORD.finditer(code):
+        pos = kw.start()
+        if not any(start <= pos < end for start, end in matched_spans):
+            line_no = code.count("\n", 0, pos) + 1
+            raise ValueError(
+                f"unrecognized theorem/lemma declaration at line {line_no}: {kw.group(0).strip()!r}"
+            )
     return names
 
 
@@ -405,10 +448,7 @@ def collect_theorems(paths: list[str]) -> dict[Path, list[str]]:
     for f in iter_files(paths, {".lean"}):
         if f.name == AXIOM_CHECK_FILE:
             continue
-        try:
-            names = public_theorems(f.read_text(encoding="utf-8", errors="replace"))
-        except OSError:
-            continue
+        names = public_theorems(f.read_text(encoding="utf-8", errors="replace"))
         if names:
             found[f] = names
     return found
@@ -474,8 +514,8 @@ def write_atomic(path: Path, content: str) -> None:
 
 
 _ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
-_DEPENDS = re.compile(r"'(\S+?)' depends on axioms:\s*\[(.*?)\]", re.DOTALL)
-_NO_AXIOMS = re.compile(r"'(\S+?)' does not depend on any axioms")
+_DEPENDS = re.compile(r"'([^\n]+?)' depends on axioms:\s*\[(.*?)\]", re.DOTALL)
+_NO_AXIOMS = re.compile(r"'([^\n]+?)' does not depend on any axioms")
 
 
 def parse_axiom_log(text: str) -> dict[str, set[str]]:
@@ -495,7 +535,14 @@ def check_axiom_log(log_path: Path, paths: list[str], allowed: frozenset[str]) -
     except OSError as e:
         print(f"error: cannot read {log_path}: {e}", file=sys.stderr)
         return 2
-    expected = {n for names in collect_theorems(paths).values() for n in names}
+    try:
+        expected = {n for names in collect_theorems(paths).values() for n in names}
+    except OSError as e:
+        print(f"error: cannot read proof file: {e}", file=sys.stderr)
+        return 2
+    except ValueError as e:
+        print(f"error: cannot collect theorem declarations: {e}", file=sys.stderr)
+        return 2
     if not reported:
         print(f"FAIL: no `#print axioms` output found in {log_path}. "
               f"Did the build fail, or was {AXIOM_CHECK_FILE} not generated and imported by the root module?")
@@ -549,7 +596,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.emit_axiom_check:
         try:
             content = render_axiom_check(args.paths)
-        except ValueError as e:
+        except (ValueError, OSError) as e:
             print(f"error: {e}", file=sys.stderr)
             return 2
         if args.emit_axiom_check == "-":
@@ -580,10 +627,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: cannot read allow file: {e}", file=sys.stderr)
             return 2
 
+    try:
+        proof_files = iter_files(args.paths, set(RULES))
+    except OSError as e:
+        print(f"error: cannot traverse proof paths: {e}", file=sys.stderr)
+        return 2
+
     total, scanned = 0, 0
-    for f in iter_files(args.paths, set(RULES)):
+    for f in proof_files:
         scanned += 1
-        for n, token, why, src in scan_file(f):
+        try:
+            findings = scan_file(f)
+        except OSError as e:
+            print(f"error: cannot read {f.as_posix()}: {e}", file=sys.stderr)
+            return 2
+        for n, token, why, src in findings:
             key = f"{f.as_posix()}:{n}:{token}"
             if key in allowed_findings:
                 continue

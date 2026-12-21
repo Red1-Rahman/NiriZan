@@ -34,7 +34,7 @@ def main() -> int:
 
     try:
         expected = audit_proofs.render_axiom_check([str(lean_dir)])
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         print(f"FAIL: cannot generate expected AxiomCheck.lean: {exc}", file=sys.stderr)
         return 1
 

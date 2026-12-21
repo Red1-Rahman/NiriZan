@@ -37,9 +37,10 @@ import posixpath
 import re
 import subprocess
 import sys
+import tempfile
 import tomllib
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Literal
 
@@ -147,7 +148,7 @@ class RawImport(BaseModel):
     spec: str
     level: int = 0
     names: tuple[str, ...] = ()
-    kind: Literal["import", "mod", "ext"] = "import"
+    kind: Literal["import", "mod", "ext", "rel"] = "import"
 
 
 class Symbol(BaseModel):
@@ -308,7 +309,7 @@ BRANCH_NODES = (
 GENERIC_BRANCH = re.compile(r"\b(?:if|for|while|case|catch|except|elif|when)\b|&&|\|\|")
 
 JS_IMPORT = re.compile(
-    r"""(?:import|export)\s+(?:[\w*\s{},$]+?\s+from\s+)?['"]([^'"]+)['"]"""
+    r"""(?:import|export)\s+(?:[\w*{},$][^'"]*?\bfrom\s+)?['"]([^'"]+)['"]"""
     r"""|require\(\s*['"]([^'"]+)['"]\s*\)"""
     r"""|import\(\s*['"]([^'"]+)['"]\s*\)"""
 )
@@ -330,6 +331,8 @@ def _is_main_guard(test: ast.expr) -> bool:
         and isinstance(test.left, ast.Name)
         and test.left.id == "__name__"
         and len(test.comparators) == 1
+        and len(test.ops) == 1
+        and isinstance(test.ops[0], ast.Eq)
         and isinstance(test.comparators[0], ast.Constant)
         and test.comparators[0].value == "__main__"
     )
@@ -395,7 +398,9 @@ def parse_rust(text: str, path: str) -> ParseResult:
         first = spec.split("::")[0]
         if first == "crate":
             res.raw.append(RawImport(spec=spec[len("crate::"):]))
-        elif first not in {"std", "core", "alloc", "self", "super"}:
+        elif first in {"self", "super"}:
+            res.raw.append(RawImport(spec=spec, kind="rel"))
+        elif first not in {"std", "core", "alloc"}:
             res.raw.append(RawImport(spec=first, kind="ext"))
     for name in RUST_MOD.findall(text):
         res.raw.append(RawImport(spec=name, kind="mod"))
@@ -525,6 +530,17 @@ def tarjan_scc(nodes: list[str], adj: dict[str, list[str]]) -> list[list[str]]:
 # ---------------------------------------------------------------------------
 
 
+def _glob_dir_match(ancestor: str, pattern: str) -> bool:
+    """Match a directory ancestor against a trailing-slash exclude pattern."""
+    if fnmatch.fnmatch(ancestor, pattern):
+        return True
+    if pattern.startswith("**/") and fnmatch.fnmatch(ancestor, pattern[3:]):
+        return True
+    if "/" not in pattern:
+        return any(fnmatch.fnmatch(seg, pattern) for seg in ancestor.split("/"))
+    return False
+
+
 class Analyzer:
     def __init__(self, cfg: AnalyzeConfig) -> None:
         self.cfg = cfg
@@ -542,16 +558,34 @@ class Analyzer:
     # -- discovery ---------------------------------------------------------
 
     def _excluded(self, rel: str) -> bool:
-        if any(seg in DEFAULT_IGNORE_DIRS for seg in rel.split("/")[:-1]):
+        ancestors = rel.split("/")[:-1]
+        if any(seg in DEFAULT_IGNORE_DIRS for seg in ancestors):
             return True
         base = rel.rsplit("/", 1)[-1]
         for pat in DEFAULT_EXCLUDES + self.cfg.exclude:
             if pat.endswith("/"):
-                if rel.startswith(pat) or f"/{pat}" in f"/{rel}":
+                dir_pat = pat.rstrip("/")
+                if not dir_pat:
+                    continue
+                if any(
+                    _glob_dir_match("/".join(ancestors[:i]), dir_pat)
+                    for i in range(1, len(ancestors) + 1)
+                ):
                     return True
             elif fnmatch.fnmatch(rel, pat) or fnmatch.fnmatch(base, pat):
                 return True
         return False
+
+    def _safe_path(self, rel: str) -> Path | None:
+        """Resolve `rel` inside the analyzed root, or None if it escapes via a symlink."""
+        candidate = self.root / rel
+        try:
+            resolved = candidate.resolve(strict=True)
+        except (OSError, RuntimeError):
+            return None
+        if resolved != self.root and self.root not in resolved.parents:
+            return None
+        return resolved
 
     def _walk(self) -> list[str]:
         out: list[str] = []
@@ -574,10 +608,15 @@ class Analyzer:
         if paths is None:
             paths = self._walk()
         total = len(paths)
-        keep = sorted(
-            {p for p in paths if not self._excluded(p) and (self.root / p).is_file()}
-        )
-        return keep, total
+        keep: set[str] = set()
+        for p in paths:
+            if self._excluded(p):
+                continue
+            resolved = self._safe_path(p)
+            if resolved is None or not resolved.is_file():
+                continue
+            keep.add(p)
+        return sorted(keep), total
 
     def _git_extra(self) -> tuple[str | None, Counter[str]]:
         commit: str | None = None
@@ -601,7 +640,9 @@ class Analyzer:
         return commit, churn
 
     def _read(self, rel: str) -> str | None:
-        p = self.root / rel
+        p = self._safe_path(rel)
+        if p is None:
+            return None
         if p.stat().st_size > self.cfg.max_file_kb * 1024:
             return None
         data = p.read_bytes()
@@ -615,7 +656,21 @@ class Analyzer:
         out: list[Manifest] = []
 
         def rd(name: str) -> str | None:
-            return (self.root / name).read_text(encoding="utf-8", errors="replace") if name in self.files else None
+            if name not in self.files:
+                return None
+            p = self._safe_path(name)
+            return p.read_text(encoding="utf-8", errors="replace") if p is not None else None
+
+        def script_target(value: object) -> str | None:
+            """Normalize a script entry to its target string (Poetry allows tables)."""
+            if isinstance(value, str):
+                return value
+            if isinstance(value, dict):
+                for key in ("reference", "callable"):
+                    target = value.get(key)
+                    if isinstance(target, str):
+                        return target
+            return None
 
         txt = rd("pyproject.toml")
         if txt:
@@ -629,7 +684,17 @@ class Analyzer:
                     if m:
                         deps.append(m.group(0).lower())
                 deps += [k.lower() for k in poetry.get("dependencies", {}) if k.lower() != "python"]
-                scripts = {**poetry.get("scripts", {}), **proj.get("scripts", {})}
+                poetry_scripts = poetry.get("scripts", {})
+                project_scripts = proj.get("scripts", {})
+                raw_scripts = {
+                    **(poetry_scripts if isinstance(poetry_scripts, dict) else {}),
+                    **(project_scripts if isinstance(project_scripts, dict) else {}),
+                }
+                scripts: dict[str, str] = {}
+                for name, value in raw_scripts.items():
+                    target = script_target(value)
+                    if isinstance(name, str) and target is not None:
+                        scripts[name] = target
                 out.append(Manifest(kind="python", path="pyproject.toml",
                                     name=proj.get("name") or poetry.get("name", ""),
                                     dependencies=sorted(set(deps)), scripts=scripts))
@@ -746,12 +811,12 @@ class Analyzer:
             mod = raw.spec.split(".") if raw.spec else []
         if not mod and not raw.names:
             return [], None
-        exact = [self._py_exact(mod + [n]) for n in raw.names if n != "*"]
-        hits = [h for h in exact if h]
-        if not hits and mod:
+        resolved = [(n, self._py_exact(mod + [n])) for n in raw.names if n != "*"]
+        hits = [h for _, h in resolved if h]
+        if mod and (not hits or any(h is None for _, h in resolved)):
             h = self._py_prefix(mod)
             if h:
-                hits = [h]
+                hits.append(h)
         hits = [h for h in dict.fromkeys(hits) if h != path]
         if hits or raw.level:
             return hits, None
@@ -795,6 +860,11 @@ class Analyzer:
             return [], None
         return [], "/".join(parts[:3])
 
+    def _rust_module_dir(self, path: str) -> str:
+        d = posixpath.dirname(path)
+        stem = posixpath.splitext(posixpath.basename(path))[0]
+        return d if stem in ("mod", "lib", "main") else posixpath.join(d, stem)
+
     def _resolve_rust(self, path: str, raw: RawImport) -> tuple[list[str], str | None]:
         d = posixpath.dirname(path)
         if raw.kind == "mod":
@@ -805,10 +875,24 @@ class Analyzer:
                     if c in self.files:
                         return [c], None
             return [], None
+        segs = raw.spec.split("::")
+        if raw.kind == "rel":
+            base_dir = self._rust_module_dir(path)
+            while segs and segs[0] in ("self", "super"):
+                if segs[0] == "super":
+                    base_dir = posixpath.dirname(base_dir)
+                segs = segs[1:]
+            for n in range(len(segs), 0, -1):
+                base = posixpath.normpath(posixpath.join(base_dir or ".", *segs[:n]))
+                if base.startswith(".."):
+                    return [], None
+                for c in (f"{base}.rs", f"{base}/mod.rs"):
+                    if c in self.files and c != path:
+                        return [c], None
+            return [], None
         parts = path.split("/")
         idx = max((i for i, p in enumerate(parts[:-1]) if p == "src"), default=-1)
         src_dir = "/".join(parts[: idx + 1]) if idx >= 0 else d
-        segs = raw.spec.split("::")
         for n in range(len(segs), 0, -1):
             base = f"{src_dir}/{'/'.join(segs[:n])}"
             for c in (f"{base}.rs", f"{base}/mod.rs"):
@@ -954,7 +1038,7 @@ class Analyzer:
         gset = {f.path for f in graph_files}
         file_adj = {f.path: [d for d in f.internal_deps if d in gset] for f in graph_files}
         fan_in: Counter[str] = Counter()
-        for src, dsts in file_adj.items():
+        for dsts in file_adj.values():
             fan_in.update(dsts)
         for f in infos.values():
             f.fan_in = fan_in.get(f.path, 0)
@@ -1023,7 +1107,10 @@ class Analyzer:
         for f in infos.values():
             lang_loc[f.language] += f.loc
             lang_files[f.language] += 1
-        languages = [LanguageStat(language=l, files=lang_files[l], loc=n) for l, n in lang_loc.most_common()]
+        languages = [
+            LanguageStat(language=lang, files=lang_files[lang], loc=n)
+            for lang, n in lang_loc.most_common()
+        ]
 
         ext_total: Counter[str] = Counter()
         for f in graph_files:
@@ -1047,11 +1134,11 @@ class Analyzer:
         bulk = {k: v for k, v in other_dirs.most_common() if v >= cfg.bulk_threshold}
 
         return Report(
-            name=self.root.name, generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            name=self.root.name, generated_at=datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
             commit=commit, total_tracked_files=total_tracked, analyzed_files=len(infos),
             total_loc=sum(f.loc for f in infos.values()), languages=languages,
             components=components, edges=edges, component_cycles=comp_cycles,
-            file_cycles=file_cycles[:15],
+            file_cycles=file_cycles,
             entrypoints={f.path: f.entry_reason for f in infos.values() if f.is_entrypoint and not f.is_test},
             external_deps=dict(ext_total.most_common(25)), hotspots=hotspots,
             largest_files=sorted(((f.path, f.loc) for f in infos.values()), key=lambda x: -x[1])[:10],
@@ -1075,8 +1162,14 @@ def _label(s: str) -> str:
     return s.replace('"', "'").replace("<", "(").replace(">", ")")
 
 
+def _dot_quote(s: str) -> str:
+    return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def md_table(headers: list[str], rows: list[list[str]]) -> str:
-    esc = lambda c: str(c).replace("|", "\\|")
+    def esc(c: object) -> str:
+        return str(c).replace("|", "\\|")
+
     out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
     out += ["| " + " | ".join(esc(c) for c in r) + " |" for r in rows]
     return "\n".join(out)
@@ -1140,25 +1233,26 @@ def mermaid_pie(rep: Report) -> str | None:
         return None
     top, rest = rep.languages[:7], rep.languages[7:]
     lines = ["pie showData title Lines of code by language"]
-    lines += [f'  "{_label(l.language)}" : {l.loc}' for l in top if l.loc]
-    if rest and sum(l.loc for l in rest):
-        lines.append(f'  "Other" : {sum(l.loc for l in rest)}')
+    lines += [f'  "{_label(lang.language)}" : {lang.loc}' for lang in top if lang.loc]
+    if rest and sum(lang.loc for lang in rest):
+        lines.append(f'  "Other" : {sum(lang.loc for lang in rest)}')
     return "\n".join(lines)
 
 
-def render_dot(rep: Report) -> str:
-    kept, edges = select_components(rep)
+def render_dot(rep: Report, min_weight: int = 1) -> str:
+    kept, edges = select_components(rep, min_weight)
     lines = ["digraph architecture {", "  rankdir=LR;", '  node [shape=box, style="rounded,filled", fillcolor="#dbeafe"];']
     for c in kept:
-        lines.append(f'  "{c.name}" [label="{c.name}\\n{c.files} files, {fmt_num(c.loc)} LOC"];')
+        name = _dot_quote(c.name)
+        lines.append(f'  "{name}" [label="{name}\\n{c.files} files, {fmt_num(c.loc)} LOC"];')
     for e in edges:
         color = ', color="#dc2626"' if e.in_cycle else ""
-        lines.append(f'  "{e.source}" -> "{e.target}" [label="{e.weight}"{color}];')
+        lines.append(f'  "{_dot_quote(e.source)}" -> "{_dot_quote(e.target)}" [label="{e.weight}"{color}];')
     lines.append("}")
     return "\n".join(lines)
 
 
-def render_markdown(rep: Report) -> str:
+def render_markdown(rep: Report, min_weight: int = 1) -> str:
     out: list[str] = []
     w = out.append
     w(f"# Architecture report: {rep.name}\n")
@@ -1173,7 +1267,7 @@ def render_markdown(rep: Report) -> str:
         ["Tracked files", f"{rep.total_tracked_files}"],
         ["Analyzed source files", f"{rep.analyzed_files}"],
         ["Lines of code", f"{rep.total_loc:,}"],
-        ["Components (grouping depth {})".format(rep.depth_used), f"{len(rep.components)}"],
+        [f"Components (grouping depth {rep.depth_used})", f"{len(rep.components)}"],
         ["Component dependency cycles", f"{n_cycles}"],
         ["File level dependency cycles", f"{len(rep.file_cycles)}"],
         ["Test LOC to source LOC", f"{rep.tests.ratio:.2f} ({rep.tests.files} test files)"],
@@ -1184,8 +1278,9 @@ def render_markdown(rep: Report) -> str:
 
     w("## Languages\n")
     w(md_table(["Language", "Files", "LOC", "Share"], [
-        [l.language, str(l.files), f"{l.loc:,}", f"{100 * l.loc / rep.total_loc:.1f}%" if rep.total_loc else "0%"]
-        for l in rep.languages
+        [lang.language, str(lang.files), f"{lang.loc:,}",
+         f"{100 * lang.loc / rep.total_loc:.1f}%" if rep.total_loc else "0%"]
+        for lang in rep.languages
     ]))
     pie = mermaid_pie(rep)
     if pie:
@@ -1197,13 +1292,13 @@ def render_markdown(rep: Report) -> str:
           + ", ".join(f"`{k}` ({v} files)" for k, v in rep.bulk_dirs.items()))
     w("")
 
-    kept, _ = select_components(rep)
+    kept, _ = select_components(rep, min_weight)
     w("## System diagram\n")
     w("Each box is a component. Arrows point from a component to the components it imports. "
       "Numbers on arrows are the count of file level imports. Red arrows are part of a dependency cycle. "
       "Colors show layers: blue is foundation (depends on nothing else), then green, amber, and rose "
       "toward the top of the stack.\n")
-    w("```mermaid\n" + mermaid_components(rep) + "\n```\n")
+    w("```mermaid\n" + mermaid_components(rep, min_weight) + "\n```\n")
     if len(rep.components) > len(kept):
         w(f"_{len(rep.components) - len(kept)} smaller components are omitted from the diagram. "
           "Raise `--max-nodes` to show more._\n")
@@ -1308,6 +1403,41 @@ def render_markdown(rep: Report) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _check_output_dir(out: Path) -> None:
+    """Refuse output directories that traverse symlinks (untrusted checkouts)."""
+    if out.is_absolute():
+        candidates = [out]
+    else:
+        candidates = []
+        current = Path(".")
+        for part in out.parts:
+            if part in ("", "."):
+                continue
+            current = current / part
+            candidates.append(current)
+    for candidate in candidates:
+        if candidate.is_symlink():
+            raise ValueError(f"refusing to write into symlinked output path: {candidate}")
+
+
+def _write_output(out: Path, name: str, content: str) -> Path:
+    """Write one report file atomically, refusing symlinks and non-files."""
+    target = out / name
+    if target.is_symlink():
+        raise ValueError(f"refusing to overwrite symlink: {target}")
+    if target.exists() and not target.is_file():
+        raise ValueError(f"not a regular file: {target}")
+    fd, tmp = tempfile.mkstemp(dir=str(out), prefix=f".{name}-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(content)
+        os.replace(tmp, target)
+    except OSError:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+    return target
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Analyze a codebase and generate architecture docs.")
     ap.add_argument("root", nargs="?", default=".", help="repository root (default: current directory)")
@@ -1338,21 +1468,27 @@ def main(argv: list[str] | None = None) -> int:
 
     rep = Analyzer(cfg).run()
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    written: list[Path] = []
-    if "md" in args.format:
-        (out / "ARCHITECTURE.md").write_text(render_markdown(rep), encoding="utf-8")
-        written.append(out / "ARCHITECTURE.md")
-    if "json" in args.format:
-        data = rep if not args.no_files else rep.model_copy(update={"files": []})
-        (out / "report.json").write_text(data.model_dump_json(indent=2), encoding="utf-8")
-        written.append(out / "report.json")
-    if "mmd" in args.format:
-        (out / "components.mmd").write_text(mermaid_components(rep, cfg.min_edge_weight) + "\n", encoding="utf-8")
-        written.append(out / "components.mmd")
-    if "dot" in args.format:
-        (out / "components.dot").write_text(render_dot(rep) + "\n", encoding="utf-8")
-        written.append(out / "components.dot")
+    try:
+        _check_output_dir(out)
+        out.mkdir(parents=True, exist_ok=True)
+        if out.is_symlink() or not out.is_dir():
+            raise ValueError(f"output path is not a real directory: {out}")
+        written: list[Path] = []
+        if "md" in args.format:
+            written.append(_write_output(
+                out, "ARCHITECTURE.md", render_markdown(rep, cfg.min_edge_weight)))
+        if "json" in args.format:
+            data = rep if not args.no_files else rep.model_copy(update={"files": []})
+            written.append(_write_output(out, "report.json", data.model_dump_json(indent=2)))
+        if "mmd" in args.format:
+            written.append(_write_output(
+                out, "components.mmd", mermaid_components(rep, cfg.min_edge_weight) + "\n"))
+        if "dot" in args.format:
+            written.append(_write_output(
+                out, "components.dot", render_dot(rep, cfg.min_edge_weight) + "\n"))
+    except (OSError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
 
     print(f"tracked files: {rep.total_tracked_files}, analyzed source files: {rep.analyzed_files}, LOC: {rep.total_loc:,}")
     if rep.bulk_dirs:

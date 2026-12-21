@@ -179,9 +179,9 @@ def check_ties() -> int:
                         f"ties: non-step-down shape for alpha={alpha}, size={size}, p={p}: {ordered}"
                     )
                 expected_all = p <= alpha / size
-                if any(result.values()) != expected_all:
+                if any(value != expected_all for value in result.values()):
                     _fail(
-                        f"ties: expected all rejected={expected_all} for "
+                        f"ties: expected every decision={expected_all} for "
                         f"alpha={alpha}, size={size}, p={p}, got {ordered}"
                     )
                 expected = model_holm(p_values, alpha)

@@ -21,7 +21,7 @@ only sample.
 
 | Component | Property (English) | Tool / version | Verified artifact | Assumptions | Status |
 |---|---|---|---|---|---|
-| `holm_bonferroni` in `src/nirizan/metrics/stats.py` | **P1. Length:** for every family of `m` sorted p-values, output has exactly `m` decisions.<br>**P2. Pass step:** if the current p-value is `<= alpha / remaining`, it is rejected and the procedure continues.<br>**P3. Stop step:** if the current p-value is not `<= alpha / remaining`, it is not rejected and every later-ranked hypothesis is also not rejected.<br>**P4. Shape:** decisions are a true prefix followed by a false suffix (a rejected hypothesis implies all earlier-ranked ones were rejected; a non-rejection implies all later-ranked ones are non-rejections).<br>**P5. All-rejected characterization:** every hypothesis is rejected iff every p-value meets its own per-rank threshold `alpha / (m - k + 1)`.<br>**P6. Real-code contract:** empty input returns `{}`; alpha outside `(0, 1)` raises `ValueError`; result keys match input keys; values are bools; input is not mutated; `<=` accepts the computed float threshold and the next representable float above it stops the chain. | Lean 4.37.1 (`lean-toolchain` pinned); Python 3.11 stdlib property checks | **MODEL:** `verification/lean/Verification/HolmBonferroni.lean` (mirrors `src/nirizan/metrics/stats.py:holm_bonferroni` after its sort step)<br>**REAL CODE:** `verification/scripts/check_properties.py` | Model: exact `Rat` arithmetic, input list already sorted by p-value, one thread. Python check: IEEE-754 double comparisons as written in the source (covered by boundary tests). Key mapping and sorting are not in the Lean model; they are covered by the real-code differential checks. | Proved in Lean with no `sorry`/custom axioms; Tier 0 checks pass on the real function |
+| `holm_bonferroni` in `src/nirizan/metrics/stats.py` | **P1. Length:** for every family of `m` sorted p-values, output has exactly `m` decisions.<br>**P2. Pass step:** provided all earlier comparisons passed (the procedure reached this rank), if the current p-value is `<= alpha / remaining`, it is rejected and the procedure continues.<br>**P3. Stop step:** provided all earlier comparisons passed (the procedure reached this rank), if the current p-value is not `<= alpha / remaining`, it is not rejected and every later-ranked hypothesis is also not rejected.<br>**P4. Shape:** decisions are a true prefix followed by a false suffix (a rejected hypothesis implies all earlier-ranked ones were rejected; a non-rejection implies all later-ranked ones are non-rejections).<br>**P5. All-rejected characterization:** every hypothesis is rejected iff every p-value meets its own per-rank threshold `alpha / (m - k + 1)`.<br>**P6. Real-code contract:** empty input returns `{}`; alpha outside `(0, 1)` raises `ValueError`; result keys match input keys; values are bools; input is not mutated; on sampled inputs away from the exact `p == alpha / size` float-division boundary the result matches the exact model. Separately, the Python float-boundary contract holds: `<=` accepts the computed float threshold and the next representable float above it stops the chain. | Lean 4.37.1 (`lean-toolchain` pinned); Python 3.11 stdlib property checks | **MODEL:** `verification/lean/Verification/HolmBonferroni.lean` (mirrors `src/nirizan/metrics/stats.py:holm_bonferroni` after its sort step)<br>**REAL CODE:** `verification/scripts/check_properties.py` | Model: exact `Rat` arithmetic, input list already sorted by p-value, one thread. Python check: sampled differential comparison against the exact model, plus separate IEEE-754 double-boundary tests as written in the source. Key mapping and sorting are not in the Lean model; they are covered by the real-code differential checks. | Proved in Lean with no `sorry`/custom axioms; Tier 0 checks pass on the real function |
 
 ### Properties as quantifiers
 
@@ -29,18 +29,24 @@ Let `alpha` be a rational with `0 < alpha < 1`, and let
 `p_(1) <= p_(2) <= ... <= p_(m)` be a sorted list of p-values.
 
 1. `|holmGo alpha ps| = |ps|` for every list `ps`.
-2. If `p_(k) <= alpha / (m - k + 1)`, hypothesis `k` is rejected and
+2. If every earlier comparison passed (the procedure has reached rank `k`)
+   and `p_(k) <= alpha / (m - k + 1)`, hypothesis `k` is rejected and
    `holmGo` continues with rank `k + 1` (and the remaining family size
    decreases by one).
-3. If `p_(k) > alpha / (m - k + 1)`, hypothesis `k` is not rejected and
+3. If every earlier comparison passed (the procedure has reached rank `k`)
+   and `p_(k) > alpha / (m - k + 1)`, hypothesis `k` is not rejected and
    every hypothesis with rank `j > k` is not rejected.
 4. For every `ps`, the boolean output is `true^a ++ false^(m-a)` for some
    `0 <= a <= m`.
 5. `holmGo alpha ps = [true] * m` iff for every rank `k`,
    `p_(k) <= alpha / (m - k + 1)`.
 6. The real Python function preserves keys, returns bools, does not mutate
-   its input, rejects invalid `alpha`, and matches the model on sampled
-   inputs and on float-boundary cases.
+   its input, rejects invalid `alpha`, matches the exact model on sampled
+   inputs (excluding the exact `p == alpha / size` float-division boundary,
+   where IEEE-754 rounding may legitimately differ from exact rationals), and
+   separately satisfies the Python float-boundary contract: `<=` accepts a
+   computed threshold and the next representable float above it stops the
+   chain.
 
 ## Not covered / limits
 
@@ -76,14 +82,15 @@ From the repository root:
 ```bash
 # 1. Lean model proof + generated axiom report
 export PATH="$HOME/.elan/bin:$PATH"
-(cd verification/lean && lake build 2>&1 | tee "$RUNNER_TEMP/lean-build.log")
+BUILD_LOG="${TMPDIR:-/tmp}/nirizan-lean-build.log"
+(cd verification/lean && lake build 2>&1 | tee "$BUILD_LOG")
 
 # 2. Generated axiom check file must be current
 python verification/scripts/verify_axiom_check.py
 
 # 3. Static escape-hatch scan + authoritative #print axioms check
 python verification/scripts/audit_proofs.py \
-  --check-axiom-log "$RUNNER_TEMP/lean-build.log" verification/
+  --check-axiom-log "$BUILD_LOG" verification/
 
 # 4. Tier 0 property/differential checks on the real Python function
 python verification/scripts/check_properties.py
