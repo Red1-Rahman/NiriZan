@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "holm_bonferroni",
+      "property": "For every family of m hypotheses sorted by p-value: output has one boolean per input; decisions have true-prefix/false-suffix shape (once a threshold comparison fails, every later-ranked hypothesis is unrejected); every hypothesis is rejected iff every p-value meets its per-rank threshold alpha/(m-k+1).",
+      "tool": "Lean 4.37.1 (model proof) + Python 3.11 stdlib property/differential checks (real code)",
+      "artifact": "verification/lean/Verification/HolmBonferroni.lean",
+      "covers": [
+        "src/nirizan/metrics/stats.py"
+      ],
+      "synced_commit": "UNSYNCED",
+      "notes": "Model covers the sorted step-down core of stats.holm_bonferroni; Python check_properties.py checks the real function including sorting, key mapping, validation, and IEEE-754 boundary behavior. Mark synced after the proof and code are committed together."
+    }
+  ]
+}

@@ -489,7 +489,7 @@ def _pearson_from_ranks(r: np.ndarray) -> np.ndarray:
     norms = np.where(norms == 0.0, 1.0, norms)
     normalized = centered / norms
     corr: np.ndarray = np.asarray(normalized.T @ normalized)
-    corr = (corr + corr.T) / 2.0
+    corr = np.asarray((corr + corr.T) / 2.0, dtype=float)
     np.clip(corr, -1.0, 1.0, out=corr)
     return corr
 

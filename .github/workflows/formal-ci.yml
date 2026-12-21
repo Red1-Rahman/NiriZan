@@ -1,0 +1,64 @@
+name: Formal CI
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "verification/**"
+      - "src/nirizan/metrics/stats.py"
+      - ".github/workflows/formal-ci.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "verification/**"
+      - "src/nirizan/metrics/stats.py"
+      - ".github/workflows/formal-ci.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  formal:
+    name: formal verification (Lean + Tier 0 properties)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build Lean proofs
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: verification/lean
+
+      - name: Capture Lean build log with axiom report
+        working-directory: verification/lean
+        run: lake build 2>&1 | tee "$RUNNER_TEMP/lean-build.log"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install project runtime dependencies
+        run: pip install -e .
+
+      - name: Verify AxiomCheck.lean is current
+        run: python verification/scripts/verify_axiom_check.py
+
+      - name: Audit proofs (escape hatches and Lean axioms)
+        run: >
+          python verification/scripts/audit_proofs.py
+          --check-axiom-log "$RUNNER_TEMP/lean-build.log" verification/
+
+      - name: Run Tier 0 property and differential checks on real code
+        run: python verification/scripts/check_properties.py
+
+      - name: Check proofs are in sync with covered code
+        run: python verification/scripts/check_sync.py --warn-only
