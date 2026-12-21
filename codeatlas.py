@@ -595,6 +595,8 @@ class Analyzer:
                 )
                 churn.update(line.strip() for line in out.splitlines() if line.strip())
             except (RuntimeError, subprocess.TimeoutExpired):
+                # Churn is optional enrichment; a git log failure (shallow
+                # clone, timeout, missing history) leaves the counter empty.
                 pass
         return commit, churn
 
@@ -632,6 +634,8 @@ class Analyzer:
                                     name=proj.get("name") or poetry.get("name", ""),
                                     dependencies=sorted(set(deps)), scripts=scripts))
             except tomllib.TOMLDecodeError:
+                # Malformed pyproject.toml: skip this manifest instead of
+                # failing the whole scan; other manifests are still useful.
                 pass
         txt = rd("package.json")
         if txt:
@@ -648,6 +652,7 @@ class Analyzer:
                 out.append(Manifest(kind="node", path="package.json", name=data.get("name", ""),
                                     dependencies=deps, scripts=scripts))
             except json.JSONDecodeError:
+                # Malformed package.json: skip this manifest and keep scanning.
                 pass
         txt = rd("Cargo.toml")
         if txt:
@@ -657,6 +662,7 @@ class Analyzer:
                                     name=data.get("package", {}).get("name", ""),
                                     dependencies=sorted(data.get("dependencies", {}))))
             except tomllib.TOMLDecodeError:
+                # Malformed Cargo.toml: skip this manifest and keep scanning.
                 pass
         txt = rd("go.mod")
         if txt:
